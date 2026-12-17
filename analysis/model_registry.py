@@ -1,7 +1,8 @@
 """Offline model artifact registry and manual promotion decision gates.
 
-No model deserialization, retraining, network calls, production substitutions,
-or automatic promotion. Only explicit stage_candidate calls write files.
+No model deserialization, network calls, production substitutions, or
+automatic promotion. Only explicit stage_candidate calls write files.
+Retraining lives in analysis/retrain_candidates.py and stages through here.
 """
 
 from __future__ import annotations
@@ -39,6 +40,10 @@ MANIFEST_FIELDS = frozenset(
         "status",
     )
 )
+# Schema 2 adds reproducibility provenance for retrained candidates (#50).
+MANIFEST_FIELDS_V2 = MANIFEST_FIELDS | {"provenance"}
+PROVENANCE_FIELDS = frozenset(("seed", "library_versions", "training_params", "data_files"))
+_KEY_RE = re.compile(r"^[A-Za-z0-9_.\-]{1,64}$")
 
 
 class RegistryError(ValueError):
@@ -93,6 +98,47 @@ def _evaluated_at(value: str) -> str:
     return parsed.astimezone(timezone.utc).isoformat()
 
 
+def _provenance(value: Mapping[str, object]) -> dict:
+    """Validate a small, flat, JSON-safe provenance record."""
+    if not isinstance(value, Mapping) or set(value) != PROVENANCE_FIELDS:
+        raise RegistryError("Invalid provenance fields")
+    seed = value["seed"]
+    if type(seed) is not int or not 0 <= seed < 2**32:
+        raise RegistryError("Provenance seed must be a 32-bit nonnegative integer")
+
+    def flat(mapping: object, allow: tuple, name: str) -> dict:
+        if not isinstance(mapping, Mapping) or len(mapping) > 32:
+            raise RegistryError(f"Provenance {name} must be a small mapping")
+        result = {}
+        for key, item in mapping.items():
+            if not isinstance(key, str) or not _KEY_RE.fullmatch(key):
+                raise RegistryError(f"Invalid provenance {name} key")
+            if isinstance(item, bool) and bool not in allow:
+                raise RegistryError(f"Invalid provenance {name} value")
+            if item is not None and not isinstance(item, allow):
+                raise RegistryError(f"Invalid provenance {name} value")
+            if item is None and type(None) not in allow:
+                raise RegistryError(f"Invalid provenance {name} value")
+            if isinstance(item, str) and len(item) > 64:
+                raise RegistryError(f"Provenance {name} value too long")
+            if isinstance(item, float) and not math.isfinite(item):
+                raise RegistryError(f"Provenance {name} values must be finite")
+            result[key] = item
+        return dict(sorted(result.items()))
+
+    versions = flat(value["library_versions"], (str,), "library_versions")
+    params = flat(value["training_params"], (int, float, str, bool, type(None)), "training_params")
+    files = flat(value["data_files"], (str,), "data_files")
+    if not files or not all(SHA256_RE.fullmatch(digest) for digest in files.values()):
+        raise RegistryError("Provenance data_files must map names to SHA-256 digests")
+    return {
+        "data_files": files,
+        "library_versions": versions,
+        "seed": seed,
+        "training_params": params,
+    }
+
+
 def _registry_dir(root: Path, model_id: str) -> Path:
     if model_id not in MODEL_NAMES:
         raise RegistryError("Unsupported model_id")
@@ -106,11 +152,16 @@ def stage_candidate(
     dataset_sha256: str,
     metrics: Mapping[str, float],
     evaluated_at: str,
+    source_path: Path | None = None,
+    provenance: Mapping[str, object] | None = None,
 ) -> dict:
     """Copy an explicitly selected local model to a content-addressed candidate.
 
     This does NOT mark a release as approved or modify the active model file.
-    The source is limited to the repository's known AI4I/C-MAPSS file names.
+    By default the source is the repository's known AI4I/C-MAPSS file; a
+    retraining run passes its freshly written file as ``source_path``.
+    ``provenance`` (seed, library versions, params, input file hashes) moves
+    the manifest to schema 2.
     """
     root = Path(repo_root).resolve()
     folder = _registry_dir(root, model_id)
@@ -118,7 +169,11 @@ def stage_candidate(
         raise RegistryError("dataset_sha256 must be a SHA-256 hex digest")
     checked_metrics = _metrics(model_id, metrics)
     checked_time = _evaluated_at(evaluated_at)
-    source = root / "analysis" / "artifacts" / MODEL_NAMES[model_id]
+    checked_provenance = None if provenance is None else _provenance(provenance)
+    if source_path is None:
+        source = root / "analysis" / "artifacts" / MODEL_NAMES[model_id]
+    else:
+        source = Path(source_path)
     model_sha256 = _sha256(source)
     name = model_sha256 + ".pkl"
     relative_path = "analysis/artifacts/registry/" + model_id + "/" + name
@@ -151,7 +206,7 @@ def stage_candidate(
         finally:
             temp_path.unlink(missing_ok=True)
     manifest = {
-        "schema_version": 1,
+        "schema_version": 1 if checked_provenance is None else 2,
         "model_id": model_id,
         "relative_path": relative_path,
         "model_sha256": model_sha256,
@@ -160,6 +215,8 @@ def stage_candidate(
         "metrics": checked_metrics,
         "status": "candidate",
     }
+    if checked_provenance is not None:
+        manifest["provenance"] = checked_provenance
     manifest_path = folder / (model_sha256 + ".json")
     if manifest_path.is_symlink():
         raise RegistryError("Manifest cannot be a symlink")
@@ -196,13 +253,19 @@ def stage_candidate(
 
 def verify_candidate(repo_root: Path, manifest: Mapping[str, object]) -> dict:
     """Verify manifest and immutable bytes without unpickling untrusted models."""
-    if not isinstance(manifest, Mapping) or set(manifest) != MANIFEST_FIELDS:
+    if not isinstance(manifest, Mapping) or set(manifest) not in (
+        MANIFEST_FIELDS,
+        MANIFEST_FIELDS_V2,
+    ):
         raise RegistryError("Invalid candidate manifest fields")
     model_id = manifest["model_id"]
     if not isinstance(model_id, str) or model_id not in MODEL_NAMES:
         raise RegistryError("Unknown model_id")
-    if type(manifest["schema_version"]) is not int or manifest["schema_version"] != 1:
+    expected_schema = 2 if "provenance" in manifest else 1
+    if type(manifest["schema_version"]) is not int or manifest["schema_version"] != expected_schema:
         raise RegistryError("Unsupported manifest schema")
+    if "provenance" in manifest and _provenance(manifest["provenance"]) != manifest["provenance"]:
+        raise RegistryError("Invalid provenance")
     if manifest["status"] != "candidate":
         raise RegistryError("Only candidate artifacts can be verified here")
     sha = manifest["model_sha256"]

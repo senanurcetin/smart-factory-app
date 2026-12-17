@@ -1,9 +1,10 @@
 # Offline model candidate registry (manual approval only)
 
 **Implementation:** [`analysis/model_registry.py`](../analysis/model_registry.py).
-**Status:** Candidate preparation, validation and read-only comparison are
-implemented. Automated training, promotion, rollback or production model swaps
-are **not** implemented or authorized by this module.
+**Status:** Candidate preparation, validation, read-only comparison and an
+explicit offline retraining command are implemented. Scheduled training,
+promotion, rollback or production model swaps are **not** implemented or
+authorized by this module.
 
 ## Why it exists
 
@@ -18,8 +19,9 @@ silently rewriting evidence; validation compares the supplied manifest with
 the file stored on disk.
 
 The local candidate store under `analysis/artifacts/registry/` is ignored
-by Git. The 17 tests use only temporary directories with synthetic byte strings;
-they **never unpickle** a model or download any dataset.
+by Git. The registry tests use only temporary directories with synthetic byte
+strings; they **never unpickle** a model or download any dataset. The
+retraining tests train on small synthetic fixtures in temporary directories.
 
 ## Explicit offline staging example
 
@@ -56,6 +58,31 @@ The registry rejects unexpected paths, nonfinite/boolean metrics, invalid
 hashes, missing/modified bytes, symlinks, unsupported schemas and attempts
 to forge candidate approval by editing metadata.
 
+## Offline retraining into a candidate (#50)
+
+[`analysis/retrain_candidates.py`](../analysis/retrain_candidates.py) retrains
+one model family from local files you name and stages the result. It runs only
+when invoked, never downloads data, never writes the served `model.pkl` or
+`rul_model.pkl`, and never promotes anything.
+
+```bash
+python -m analysis.retrain_candidates ai4i_failure --data /path/to/ai4i2020.csv
+python -m analysis.retrain_candidates cmapss_fd001_rul \
+  --data /path/train_FD001.txt --data /path/test_FD001.txt --data /path/RUL_FD001.txt
+```
+
+It uses the tuned hyperparameters recorded in
+`docs/data/*/model-selection.json`, seed 42 and the case studies' holdout
+protocol (80/20 stratified split for AI4I, the official last-cycle test rows
+for FD001). The same input files and library versions produce the same
+candidate hash.
+
+Its manifests use **schema 2**, which adds a validated `provenance` record:
+the seed, the installed `scikit-learn`, `numpy`, `pandas` and `joblib`
+versions, the training parameters and the SHA-256 of every input file.
+`dataset_sha256` is one digest over those file hashes. Schema 1 manifests
+stay valid. Pass `--evaluated-at` to re-stage an identical run idempotently.
+
 ## Review gates
 
 ```python
@@ -76,8 +103,9 @@ readiness. Model rollback is not offered until it is tested independently.
 
 ```bash
 python -m unittest discover -s tests -p test_model_registry.py -v
-ruff check analysis/model_registry.py tests/test_model_registry.py
-black --check analysis/model_registry.py tests/test_model_registry.py
+python -m unittest discover -s tests -p test_retrain_candidates.py -v
+ruff check analysis tests
+black --check analysis tests
 ```
 
 The same unit test file is listed in CircleCI `python-quality`, but the
