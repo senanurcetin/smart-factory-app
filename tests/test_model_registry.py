@@ -219,5 +219,65 @@ class OfflineModelRegistryTests(unittest.TestCase):
         self.assertEqual(verify_candidate(self.root, restored), manifest)
 
 
+class ProvenanceManifestTests(unittest.TestCase):
+    """Schema 2 manifests from retraining carry validated provenance (#50)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        (self.root / "analysis" / "artifacts").mkdir(parents=True)
+        self.source = self.root / "candidate.pkl"
+        self.source.write_bytes(b"offline-retrained-candidate")
+        self.provenance = {
+            "seed": 42,
+            "library_versions": {"scikit-learn": "1.9.0"},
+            "training_params": {"learning_rate": 0.03, "max_depth": None},
+            "data_files": {"ai4i2020.csv": "b" * 64},
+        }
+
+    def stage(self, **overrides):
+        return stage_candidate(
+            self.root,
+            "ai4i_failure",
+            dataset_sha256=DATASET_SHA,
+            metrics={"pr_auc": 0.9},
+            evaluated_at=EVALUATED_AT,
+            source_path=self.source,
+            provenance=overrides.get("provenance", self.provenance),
+        )
+
+    def test_source_path_and_provenance_produce_verified_schema_2(self):
+        manifest = self.stage()
+        self.assertEqual(manifest["schema_version"], 2)
+        self.assertEqual(manifest["provenance"]["seed"], 42)
+        self.assertFalse((self.root / "analysis" / "artifacts" / "model.pkl").exists())
+        self.assertEqual(verify_candidate(self.root, manifest), manifest)
+
+    def test_invalid_provenance_is_rejected(self):
+        for bad in (
+            {**self.provenance, "seed": -1},
+            {**self.provenance, "seed": True},
+            {**self.provenance, "data_files": {}},
+            {**self.provenance, "data_files": {"x.csv": "not-a-hash"}},
+            {**self.provenance, "training_params": {"lr": float("nan")}},
+            {**self.provenance, "library_versions": {"bad key": "1"}},
+            {k: v for k, v in self.provenance.items() if k != "seed"},
+            {**self.provenance, "extra": 1},
+        ):
+            with self.subTest(bad=bad), self.assertRaises(RegistryError):
+                self.stage(provenance=bad)
+
+    def test_schema_and_provenance_must_agree(self):
+        manifest = self.stage()
+        for broken in (
+            {**manifest, "schema_version": 1},
+            {k: v for k, v in manifest.items() if k != "provenance"},
+            {**manifest, "provenance": {**manifest["provenance"], "seed": 7}},
+        ):
+            with self.subTest(broken=broken), self.assertRaises(RegistryError):
+                verify_candidate(self.root, broken)
+
+
 if __name__ == "__main__":
     unittest.main()
