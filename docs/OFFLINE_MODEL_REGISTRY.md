@@ -2,9 +2,9 @@
 
 **Implementation:** [`analysis/model_registry.py`](../analysis/model_registry.py).
 **Status:** Candidate preparation, validation, read-only comparison and an
-explicit offline retraining command are implemented. Scheduled training,
-promotion, rollback or production model swaps are **not** implemented or
-authorized by this module.
+explicit offline retraining command and a manual promote/rollback command
+are implemented. Scheduled training and automatic promotion are **not**
+implemented or authorized.
 
 ## Why it exists
 
@@ -97,13 +97,38 @@ Passing the primary metric gate **does not** establish generalization,
 calibration, schema compatibility or plant validity. Manual release review
 must also cover the full benchmark, subgroup/failure-mode behavior,
 out-of-distribution tests, model serialization compatibility and rollback
-readiness. Model rollback is not offered until it is tested independently.
+readiness.
+
+## Manual promotion and rollback (#51)
+
+[`analysis/model_promotion.py`](../analysis/model_promotion.py) swaps the
+served file only on an explicit command:
+
+```bash
+# 1. Stage what is served now (see the staging example above), so it can
+#    be the baseline and be restored.
+# 2. Promote a staged candidate over that baseline.
+python -m analysis.model_promotion promote ai4i_failure --candidate <sha256> --baseline <sha256>
+# 3. Undo it with one command.
+python -m analysis.model_promotion rollback ai4i_failure
+```
+
+A promotion is refused unless the candidate ID is a staged, verified model,
+the baseline is exactly the file served now, and `assess_candidate` returns
+`manual_review_required` (the candidate beats the baseline on its primary
+metric). The swap is atomic and re-checked by hash. The previous model stays
+in the immutable registry, and `served.json` in the model's registry folder
+records `current` and `previous`. A rollback refuses if the served file was
+changed by hand, and it is final: serving the candidate again needs a new
+promotion. The served `model.pkl` / `rul_model.pkl` are tracked by Git, so a
+promotion shows up as a working-tree change to review and commit.
 
 ## Verification
 
 ```bash
 python -m unittest discover -s tests -p test_model_registry.py -v
 python -m unittest discover -s tests -p test_retrain_candidates.py -v
+python -m unittest discover -s tests -p test_model_promotion.py -v
 ruff check analysis tests
 black --check analysis tests
 ```
