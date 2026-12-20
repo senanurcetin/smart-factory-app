@@ -19,7 +19,7 @@ Predictive-maintenance analytics on the UCI AI4I 2020 dataset: a trained failure
 
 Demo: **[smart-factory-app.onrender.com](https://smart-factory-app.onrender.com)** (live app) · [Portfolio project entry](https://senanur-cetin.vercel.app/projects/smart-factory-app)
 
-First load may take ~1 minute on the free Render tier while the service wakes up.
+First load after a quiet spell takes about a minute on the free Render tier: the service sleeps after 15 minutes without traffic, and Render shows its own "Application loading" page until the container is up. Measured on 20 December 2026 (service in Render's Oregon region): about 55 to 70 seconds from the first request to the dashboard; gunicorn itself is listening about 5 seconds after the container starts, so most of the wait is Render allocating and starting the instance. Later requests are fast until the next idle period.
 
 **Live report sources:** [Industrial Analytics Dashboard](https://smart-factory-app.onrender.com/) · [Scored telemetry CSV](https://smart-factory-app.onrender.com/api/report.csv) · [AI4I model evaluation](https://smart-factory-app.onrender.com/case-study) · [True RUL regression study](https://smart-factory-app.onrender.com/rul-case-study).
 
