@@ -39,17 +39,18 @@ class BenchmarksPageTests(unittest.TestCase):
         self.assertIn("Historic offline evidence.", html)
         self.assertIn("not live factory readings", html)
         self.assertIn("Connected to a BigQuery dataset.", html)
-        # Both manifests still have no archive hash and no license review.
-        self.assertGreaterEqual(html.count("> Open</span>"), 4)
+        # No archive hash pinned yet for either dataset; NASA license still open.
+        self.assertGreaterEqual(html.count("> Open</span>"), 3)
 
     def test_context_matches_manifest_flags(self):
         context = load_benchmarks_context()
         self.assertIsNotNone(context["snapshot"])
         self.assertEqual(len(context["sources"]), 2)
+        reviewed = [row["license_reviewed"] for row in context["sources"]]
+        self.assertEqual(reviewed, [True, False])  # AI4I CC BY 4.0; NASA pending
         for row in context["sources"]:
             self.assertEqual(len(row["sha256"]), 64)
             self.assertFalse(row["archive_verified"])
-            self.assertFalse(row["license_reviewed"])
 
     def test_invalid_evidence_returns_503_without_metrics_or_paths(self):
         with patch(

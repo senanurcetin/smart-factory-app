@@ -55,7 +55,9 @@ CACHE_DIR = ROOT / "analysis" / ".cache"
 OUTPUT_DIR = ROOT / "docs" / "data" / "ai4i-case-study"
 MODEL_DIR = ROOT / "analysis" / "artifacts"
 MODEL_PATH = MODEL_DIR / "model.pkl"
-DATASET_URL = "https://cdn.uci-ics-mlr-prod.aws.uci.edu/601/ai4i%2B2020%2Bpredictive%2Bmaintenance%2Bdataset.zip"
+DATASET_URL = (
+    "https://archive.ics.uci.edu/static/public/601/ai4i+2020+predictive+maintenance+dataset.zip"
+)
 DATASET_DOI = "10.24432/C5HS5C"
 DATASET_NAME = "AI4I 2020 Predictive Maintenance Dataset"
 ZIP_PATH = CACHE_DIR / "ai4i-dataset.zip"

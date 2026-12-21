@@ -40,7 +40,7 @@ EXPECTED_DATASETS = {
     "nasa_cmapss_fd001": "rul_regression",
 }
 OFFICIAL_SOURCE_HOSTS = {
-    "uci_ai4i_2020": "cdn.uci-ics-mlr-prod.aws.uci.edu",
+    "uci_ai4i_2020": "archive.ics.uci.edu",
     "nasa_cmapss_fd001": "phm-datasets.s3.amazonaws.com",
 }
 DEFAULT_MANIFEST = (

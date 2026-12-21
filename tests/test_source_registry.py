@@ -34,10 +34,12 @@ class SourceRegistryTests(unittest.TestCase):
 
     def test_source_manifest_is_explicitly_unverified(self):
         self.assertEqual(len(self.manifest["datasets"]), 2)
+        reviewed = {"uci_ai4i_2020": True, "nasa_cmapss_fd001": False}
         for result in source_status(self.manifest):
             self.assertFalse(result["archive_checksum_pinned"])
             self.assertFalse(result["kaggle_version_pinned"])
-            self.assertFalse(result["license_reviewed"])
+            # AI4I: CC BY 4.0 on the UCI dataset page; NASA terms still pending.
+            self.assertEqual(result["license_reviewed"], reviewed[result["id"]])
             self.assertFalse(result["cloud_ingestion_authorized"])
 
     def test_official_training_fingerprints_match_committed_model_cards(self):
