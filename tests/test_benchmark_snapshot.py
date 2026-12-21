@@ -45,11 +45,13 @@ class BenchmarkSnapshotTests(unittest.TestCase):
         self.assertAlmostEqual(result["cmapss_fd001_rul"]["rmse_cycles"], 18.0535)
         self.assertFalse(result["cmapss_fd001_rul"]["estimated_live_plant_rul"])
 
-    def test_source_archive_checks_are_explicitly_pending(self):
+    def test_source_archive_checks_are_explicit_per_dataset(self):
         data = self.snapshot()
         self.assertEqual(len(data["sources"]), 2)
+        # AI4I archive pinned on 2026-12-21 (#63); NASA URL returned 403, still pending.
+        pinned = {"uci_ai4i_2020": True, "nasa_cmapss_fd001": False}
         for source in data["sources"]:
-            self.assertFalse(source["source_archive_sha256_verified"])
+            self.assertEqual(source["source_archive_sha256_verified"], pinned[source["id"]])
             self.assertFalse(source["kaggle_mirror_version_pinned"])
 
     def test_forged_ai4i_evaluation_data_rejected(self):

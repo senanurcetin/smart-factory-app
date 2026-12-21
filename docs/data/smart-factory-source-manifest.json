@@ -10,7 +10,7 @@
       "data_role": "failure_classification",
       "expected_training_rows": 10000,
       "benchmark_dataframe_sha256": "37a525b28d47dc3b5745e851b6ef2582ee5ff6d1a3112b8d2d56ca2f38b134c5",
-      "archive_sha256": null,
+      "archive_sha256": "f601f14294bcf190f9d720676b7f0aea46a26cde9ab8ebc7b4f8174d9d26b252",
       "kaggle_dataset": null,
       "kaggle_version": null,
       "license_reviewed": true

@@ -36,7 +36,8 @@ class SourceRegistryTests(unittest.TestCase):
         self.assertEqual(len(self.manifest["datasets"]), 2)
         reviewed = {"uci_ai4i_2020": True, "nasa_cmapss_fd001": False}
         for result in source_status(self.manifest):
-            self.assertFalse(result["archive_checksum_pinned"])
+            # AI4I archive hashed by the manual workflow on 2026-12-21; NASA URL returns 403.
+            self.assertEqual(result["archive_checksum_pinned"], reviewed[result["id"]])
             self.assertFalse(result["kaggle_version_pinned"])
             # AI4I: CC BY 4.0 on the UCI dataset page; NASA terms still pending.
             self.assertEqual(result["license_reviewed"], reviewed[result["id"]])
@@ -61,6 +62,12 @@ class SourceRegistryTests(unittest.TestCase):
         file = self.dir / "dataset.zip"
         file.write_bytes(b"synthetic-offline-test-data")
         with self.assertRaisesRegex(SourceRegistryError, "must be pinned"):
+            verify_local_archive(self.manifest, "nasa_cmapss_fd001", file)
+
+    def test_pinned_ai4i_archive_rejects_other_bytes(self):
+        file = self.dir / "dataset.zip"
+        file.write_bytes(b"synthetic-offline-test-data")
+        with self.assertRaisesRegex(SourceRegistryError, "mismatch"):
             verify_local_archive(self.manifest, "uci_ai4i_2020", file)
 
     def test_explicit_file_hash_verifies_without_claiming_training_parity(self):

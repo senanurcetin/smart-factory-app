@@ -20,8 +20,9 @@ checksums of downloadable ZIP archives or CSVs. Do not copy them into
 
 The versioned starting inventory is
 [`docs/data/smart-factory-source-manifest.json`](data/smart-factory-source-manifest.json).
-Both archive checksums and Kaggle mirror handles/versions are explicitly
-**pending**. License review: UCI AI4I 2020 is published under
+The AI4I archive SHA-256 is pinned (522,170 bytes, one entry, hashed by the
+manual "Source archive hashes" workflow on 2026-12-21). The NASA archive
+checksum and Kaggle mirror handles/versions are explicitly **pending**. License review: UCI AI4I 2020 is published under
 [CC BY 4.0](https://archive.ics.uci.edu/dataset/601) (attribution required);
 the NASA C-MAPSS terms are still pending (#63).
 
