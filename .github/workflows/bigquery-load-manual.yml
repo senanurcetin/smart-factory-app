@@ -1,12 +1,14 @@
-# Manual, owner-started BigQuery batch load for the official AI4I data (#65).
+# Manual, owner-started BigQuery batch load for the official AI4I data (#65)
+# into workintech-working (EU).
 # Default mode is a dry run that creates, loads and bills nothing. Mode "load"
 # creates the planned datasets/tables/views and appends one batch, refusing a
 # source that was already loaded. Auth is keyless (GitHub OIDC via Workload
 # Identity Federation); no service-account key is stored anywhere.
 #
-# Needs repository variables (Settings > Secrets and variables > Actions >
-# Variables), set up as described in docs/BIGQUERY_SETUP.md:
-#   GCP_WORKLOAD_IDENTITY_PROVIDER, GCP_SERVICE_ACCOUNT
+# Reuses the existing workload identity pool in workintech-working (pool
+# nexus-gha, provider nexus-github-main). The provider and service account
+# below are identifiers, not secrets. One-time owner setup:
+# docs/BIGQUERY_SETUP.md.
 name: BigQuery load (manual)
 
 on:
@@ -30,8 +32,10 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  GCP_PROJECT: data-analiz-490513
+  GCP_PROJECT: workintech-working
   BQ_LOCATION: EU
+  GCP_WORKLOAD_IDENTITY_PROVIDER: projects/566421350777/locations/global/workloadIdentityPools/nexus-gha/providers/nexus-github-main
+  GCP_SERVICE_ACCOUNT: smart-factory-loader@workintech-working.iam.gserviceaccount.com
 
 jobs:
   load:
@@ -85,8 +89,8 @@ jobs:
       - name: Authenticate to Google Cloud without a key
         uses: google-github-actions/auth@v2
         with:
-          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
-          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          workload_identity_provider: ${{ env.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ env.GCP_SERVICE_ACCOUNT }}
 
       - name: Dry run or load
         shell: bash
