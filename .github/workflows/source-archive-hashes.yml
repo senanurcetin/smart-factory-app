@@ -1,0 +1,47 @@
+# Manual: download the official UCI AI4I and NASA C-MAPSS archives named in
+# docs/data/smart-factory-source-manifest.json and report byte size and SHA-256
+# so they can be pinned (#63). Read-only: writes nothing back to the repo and
+# never runs on pull requests.
+name: Source archive hashes (manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hash:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v5
+
+      - name: Download official archives and report SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/archives"
+          {
+            echo "| Dataset | Bytes | SHA-256 | Entries |"
+            echo "| --- | --- | --- | --- |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          python3 - <<'PY' > "$RUNNER_TEMP/sources.tsv"
+          import json
+          manifest = json.load(open("docs/data/smart-factory-source-manifest.json", encoding="utf-8"))
+          for d in manifest["datasets"]:
+              url = d["official_url"]
+              assert url.startswith("https://"), url
+              print(d["id"] + "\t" + url)
+          PY
+          while IFS=$'\t' read -r id url; do
+            out="$RUNNER_TEMP/archives/$id.zip"
+            curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 \
+              --max-filesize 500000000 --retry 2 -o "$out" "$url"
+            bytes=$(stat -c %s "$out")
+            sha=$(sha256sum "$out" | cut -d' ' -f1)
+            entries=$(unzip -Z1 "$out" | wc -l)
+            echo "| $id | $bytes | \`$sha\` | $entries |" >> "$GITHUB_STEP_SUMMARY"
+            echo "$id bytes=$bytes sha256=$sha entries=$entries"
+          done < "$RUNNER_TEMP/sources.tsv"
