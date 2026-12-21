@@ -20,8 +20,15 @@ checksums of downloadable ZIP archives or CSVs. Do not copy them into
 
 The versioned starting inventory is
 [`docs/data/smart-factory-source-manifest.json`](data/smart-factory-source-manifest.json).
-Both archive checksums, Kaggle mirror handles/versions and license review
-are explicitly **pending**. Kaggle mirrors must be independently reconciled
+Both archive checksums and Kaggle mirror handles/versions are explicitly
+**pending**. License review: UCI AI4I 2020 is published under
+[CC BY 4.0](https://archive.ics.uci.edu/dataset/601) (attribution required);
+the NASA C-MAPSS terms are still pending (#63).
+
+Official download hosts (checked 2026-12-21): UCI now serves the archive from
+`archive.ics.uci.edu/static/public/601/`; the old `cdn.uci-ics-mlr-prod` host
+presents an expired TLS certificate. NASA's repository page still links
+`phm-datasets.s3.amazonaws.com`, which returned HTTP 403 to GitHub Actions. Kaggle mirrors must be independently reconciled
 with official UCI/NASA data, source license and split/grain before ingestion.
 A Kaggle login by itself does not identify the right dataset.
 

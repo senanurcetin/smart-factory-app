@@ -5,7 +5,7 @@
     {
       "id": "uci_ai4i_2020",
       "official_source": "UCI Machine Learning Repository",
-      "official_url": "https://cdn.uci-ics-mlr-prod.aws.uci.edu/601/ai4i%2B2020%2Bpredictive%2Bmaintenance%2Bdataset.zip",
+      "official_url": "https://archive.ics.uci.edu/static/public/601/ai4i+2020+predictive+maintenance+dataset.zip",
       "citation": "10.24432/C5HS5C",
       "data_role": "failure_classification",
       "expected_training_rows": 10000,
@@ -13,7 +13,7 @@
       "archive_sha256": null,
       "kaggle_dataset": null,
       "kaggle_version": null,
-      "license_reviewed": false
+      "license_reviewed": true
     },
     {
       "id": "nasa_cmapss_fd001",
