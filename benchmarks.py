@@ -148,7 +148,7 @@ BENCHMARKS_TEMPLATE = (
                     <tbody>
                         {% for row in sources %}
                         <tr>
-                            <th scope="row">{{ row.label }}<br><span class="kpi-note">{{ row.official_source }}{% if row.citation %} · <span class="mono">doi:{{ row.citation }}</span>{% endif %}</span></th>
+                            <th scope="row">{{ row.label }}<br><span class="kpi-note">{{ row.official_source }}{% if row.doi %} · <span class="mono">doi:{{ row.doi }}</span>{% elif row.citation %} · {{ row.citation }}{% endif %}</span></th>
                             <td class="mono">{{ "{:,}".format(row.rows) }}</td>
                             <td><span class="status ok"><i class="fas fa-check" aria-hidden="true"></i> Matches</span><br><span class="mono kpi-note" title="{{ row.sha256 }}">{{ row.sha256[:16] }}&hellip;</span></td>
                             <td>{% if row.archive_verified %}<span class="status ok"><i class="fas fa-check" aria-hidden="true"></i> Verified</span>{% else %}<span class="status open"><i class="fas fa-circle-exclamation" aria-hidden="true"></i> Open</span>{% endif %}</td>
@@ -196,11 +196,13 @@ def load_benchmarks_context(repo_root: Path = ROOT) -> dict:
     sources = []
     for entry in manifest["datasets"]:
         flag = flags.get(entry["id"], {})
+        citation = str(entry.get("citation") or "")
         sources.append(
             {
                 "label": DATASET_LABELS.get(entry["id"], entry["id"]),
                 "official_source": entry.get("official_source", ""),
-                "citation": entry.get("citation"),
+                "citation": citation,
+                "doi": citation if citation.startswith("10.") else None,
                 "rows": entry["expected_training_rows"],
                 "sha256": entry["benchmark_dataframe_sha256"],
                 "archive_verified": bool(flag.get("source_archive_sha256_verified")),
