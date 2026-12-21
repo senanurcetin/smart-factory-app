@@ -35,13 +35,22 @@ jobs:
               assert url.startswith("https://"), url
               print(d["id"] + "\t" + url)
           PY
+          failed=0
           while IFS=$'\t' read -r id url; do
             out="$RUNNER_TEMP/archives/$id.zip"
-            curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 \
-              --max-filesize 500000000 --retry 2 -o "$out" "$url"
+            if ! err=$(curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 \
+              --max-filesize 500000000 --retry 2 -o "$out" "$url" 2>&1); then
+              # Keep TLS verification on; record the failure and hash the next source.
+              reason=$(printf '%s' "$err" | head -n 1 | tr '|' '/')
+              echo "| $id | - | download failed: $reason | - |" >> "$GITHUB_STEP_SUMMARY"
+              echo "$id download failed: $reason"
+              failed=1
+              continue
+            fi
             bytes=$(stat -c %s "$out")
             sha=$(sha256sum "$out" | cut -d' ' -f1)
             entries=$(unzip -Z1 "$out" | wc -l)
             echo "| $id | $bytes | \`$sha\` | $entries |" >> "$GITHUB_STEP_SUMMARY"
             echo "$id bytes=$bytes sha256=$sha entries=$entries"
           done < "$RUNNER_TEMP/sources.tsv"
+          exit "$failed"
