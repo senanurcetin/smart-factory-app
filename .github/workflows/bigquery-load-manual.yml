@@ -1,0 +1,106 @@
+# Manual, owner-started BigQuery batch load for the official AI4I data (#65).
+# Default mode is a dry run that creates, loads and bills nothing. Mode "load"
+# creates the planned datasets/tables/views and appends one batch, refusing a
+# source that was already loaded. Auth is keyless (GitHub OIDC via Workload
+# Identity Federation); no service-account key is stored anywhere.
+#
+# Needs repository variables (Settings > Secrets and variables > Actions >
+# Variables), set up as described in docs/BIGQUERY_SETUP.md:
+#   GCP_WORKLOAD_IDENTITY_PROVIDER, GCP_SERVICE_ACCOUNT
+name: BigQuery load (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run writes nothing; load writes to BigQuery"
+        required: true
+        type: choice
+        default: dry-run
+        options:
+          - dry-run
+          - load
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: bigquery-load
+  cancel-in-progress: false
+
+env:
+  GCP_PROJECT: data-analiz-490513
+  BQ_LOCATION: EU
+
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: bigquery
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-cloud.txt
+
+      - name: Download and verify the pinned AI4I archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/src" "$RUNNER_TEMP/out"
+          url=$(python -c "import json;d=json.load(open('docs/data/smart-factory-source-manifest.json'));print(next(x['official_url'] for x in d['datasets'] if x['id']=='uci_ai4i_2020'))")
+          curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 \
+            --max-filesize 50000000 -o "$RUNNER_TEMP/src/ai4i.zip" "$url"
+          python -m analysis.source_registry --verify uci_ai4i_2020 "$RUNNER_TEMP/src/ai4i.zip"
+          unzip -o -j "$RUNNER_TEMP/src/ai4i.zip" '*.csv' -d "$RUNNER_TEMP/src"
+          csv=$(ls "$RUNNER_TEMP/src"/*.csv)
+          echo "AI4I_CSV=$csv" >> "$GITHUB_ENV"
+          echo "AI4I_CSV_SHA256=$(sha256sum "$csv" | cut -d' ' -f1)" >> "$GITHUB_ENV"
+
+      - name: Stage NDJSON and preflight it offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          # One run ID per source file, so loading the same data twice is refused.
+          run_id="ai4i-${AI4I_CSV_SHA256:0:16}"
+          python -m analysis.stage_benchmarks --project "$GCP_PROJECT" --location "$BQ_LOCATION" \
+            --run-id "$run_id" --output-dir "$RUNNER_TEMP/out" \
+            ai4i --csv "$AI4I_CSV" --csv-sha256 "$AI4I_CSV_SHA256" > "$RUNNER_TEMP/stage.json"
+          python - <<'PY' >> "$GITHUB_ENV"
+          import json, os
+          d = json.load(open(os.environ["RUNNER_TEMP"] + "/stage.json"))
+          print("STAGED_FILE_SHA256=" + d["receipt"]["export_sha256"])
+          print("STAGED_ROWS=" + str(d["preflight"]["rows"]))
+          PY
+
+      - name: Authenticate to Google Cloud without a key
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+
+      - name: Dry run or load
+        shell: bash
+        env:
+          NEXUS_ALLOW_BQ_WRITE: ${{ inputs.mode == 'load' && 'YES' || '' }}
+        run: |
+          set -euo pipefail
+          python -m analysis.bigquery_load --project "$GCP_PROJECT" --location "$BQ_LOCATION" \
+            --table ai4i_records --ndjson "$RUNNER_TEMP/out/ai4i_records.jsonl" \
+            --file-sha256 "$STAGED_FILE_SHA256" --source-sha256 "$AI4I_CSV_SHA256" \
+            --rows "$STAGED_ROWS" --mode "${{ inputs.mode }}" | tee "$RUNNER_TEMP/report.json"
+          {
+            echo "### BigQuery ${{ inputs.mode }}"
+            echo '```json'
+            cat "$RUNNER_TEMP/report.json"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
