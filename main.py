@@ -25,6 +25,7 @@ from analysis.run_ai4i_case_study import (
     MODEL_PATH,
     add_derived_features,
 )
+from benchmarks import benchmarks_bp
 from case_study import case_study_bp
 from decision_studio import decision_studio_bp
 from demo_state import advance_production_counts, synchronized_demo_view
@@ -48,6 +49,7 @@ app = Flask(__name__)
 app.register_blueprint(case_study_bp)
 app.register_blueprint(rul_case_study_bp)
 app.register_blueprint(settings_bp)
+app.register_blueprint(benchmarks_bp)
 app.register_blueprint(decision_studio_bp)
 
 if not MODEL_PATH.exists():

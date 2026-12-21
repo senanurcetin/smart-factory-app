@@ -108,6 +108,7 @@ NAV_ITEMS = [
     ("dashboard", "/", "fa-tachometer-alt", "Dashboard"),
     ("case-study", "/case-study", "fa-chart-line", "Predictive Maintenance"),
     ("rul-case-study", "/rul-case-study", "fa-hourglass-half", "RUL Prognostics"),
+    ("benchmarks", "/benchmarks", "fa-database", "Benchmarks &amp; Data"),
 ]
 
 FOOTER_NAV_ITEMS = [
