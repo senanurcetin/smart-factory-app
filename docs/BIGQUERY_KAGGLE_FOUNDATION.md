@@ -254,7 +254,7 @@ rejected if it lacks a byte estimate or exceeds the maximum billable bytes
 A dry run uses the BigQuery API and IAM permissions but does not submit
 the actual SELECT for result rows. Real SELECT execution requires BOTH
 `execute=True` and the exact environment variable
-`NEXUS_ALLOW_BQ_READONLY_EXECUTION=YES`; each executed query still uses
+`NEXUSENA_ALLOW_BQ_READONLY_EXECUTION=YES`; each executed query still uses
 `QueryJobConfig.maximum_bytes_billed` and returns at most one result row.
 Cloud writes, schema mutation and model training are not implemented here.
 

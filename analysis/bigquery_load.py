@@ -5,7 +5,7 @@ Two modes:
 * ``dry-run`` (default): re-checks the staged file offline, checks that the
   planned datasets exist in the right location (or dry-runs their DDL).
   It creates, loads and bills nothing.
-* ``load``: only when ``NEXUS_ALLOW_BQ_WRITE=YES`` is set as well. Creates the
+* ``load``: only when ``NEXUSENA_ALLOW_BQ_WRITE=YES`` is set as well. Creates the
   planned datasets, tables and views (all ``IF NOT EXISTS`` / ``OR REPLACE``),
   refuses a run ID that is already in the target table, then submits one
   batch load job (``WRITE_APPEND``) for the staged file.
@@ -24,7 +24,7 @@ from typing import Any
 from analysis.bigquery_load_guard import LoadPreflightError, validate_batch_upload
 from analysis.bigquery_plan import MAXIMUM_BYTES_BILLED, BigQueryPlanError, build_sql_plan
 
-EXECUTION_ENV = "NEXUS_ALLOW_BQ_WRITE"
+EXECUTION_ENV = "NEXUSENA_ALLOW_BQ_WRITE"
 LABELS = {"app": "smartfactory", "intent": "batch_load"}
 
 
