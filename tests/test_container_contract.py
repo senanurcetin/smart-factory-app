@@ -1,4 +1,4 @@
-"""Guard the Render Docker image's Flask modules and NEXUS static assets."""
+"""Guard the Render Docker image's Flask modules and NEXUSENA static assets."""
 
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ class DockerImageContractTests(unittest.TestCase):
         missing = imported_locals - source_files
         self.assertFalse(missing, f"Docker image missing imported local modules: {sorted(missing)}")
 
-    def test_nexus_static_assets_are_in_runtime_image(self):
+    def test_nexusena_static_assets_are_in_runtime_image(self):
         directories = {
             (name, destination)
             for sources, destination in docker_copies()
@@ -48,13 +48,13 @@ class DockerImageContractTests(unittest.TestCase):
         }
         self.assertIn(("static/", "./static/"), directories)
         for filename in (
-            "nexus-design.css",
-            "nexus-official-wordmark.svg",
-            "nexus-official-wordmark.png",
-            "nexus-official-midnight.png",
-            "nexus-official-x.svg",
-            "nexus-analysis-workspace.css",
-            "nexus-factory-studio.css",
+            "nexusena-design.css",
+            "nexusena-official-wordmark.svg",
+            "nexusena-official-wordmark.png",
+            "nexusena-official-midnight.png",
+            "nexusena-official-x.svg",
+            "nexusena-analysis-workspace.css",
+            "nexusena-factory-studio.css",
             "decision-studio.html",
             "decision-studio.js",
             "decision-studio.css",

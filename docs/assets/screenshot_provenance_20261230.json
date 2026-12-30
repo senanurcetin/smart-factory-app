@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-30",
+  "origin": "local builds of this repository, captured using Chromium Playwright",
+  "files": [
+    {
+      "asset": "docs/assets/smart-factory-dashboard.png",
+      "pixel_size": [
+        1440,
+        980
+      ],
+      "capture_method": "Playwright Chromium capture of this repository running locally; public CDN libraries served from the same npm packages; no editing or overlays",
+      "date": "2026-12-30",
+      "dataset_note": "Simulated industrial inputs plus offline benchmark evidence",
+      "sha256": "dafbc813fb77ed24862494e4c8e3e8fbd1885b674aa0ed83bcab9b7a56bf0c5e",
+      "source": "local build of the NEXUSENA rebrand branch"
+    },
+    {
+      "asset": "docs/assets/smart-factory-maintenance.png",
+      "pixel_size": [
+        1440,
+        1000
+      ],
+      "capture_method": "Playwright Chromium capture of this repository running locally; public CDN libraries served from the same npm packages; no editing or overlays",
+      "date": "2026-12-30",
+      "dataset_note": "Simulated industrial inputs plus offline benchmark evidence",
+      "sha256": "2a7ad9eb98a0eaaf4b69beb9f21685bf120ded06ca319a8631a93241e414ec6e",
+      "source": "local build of the NEXUSENA rebrand branch"
+    },
+    {
+      "asset": "docs/assets/smart-factory-rul.png",
+      "pixel_size": [
+        1440,
+        1000
+      ],
+      "capture_method": "Playwright Chromium capture of this repository running locally; public CDN libraries served from the same npm packages; no editing or overlays",
+      "date": "2026-12-30",
+      "dataset_note": "Simulated industrial inputs plus offline benchmark evidence",
+      "sha256": "c83cc0196befaf2bf1a2f426fd4e70d0d91825911aeebfa863f718bb9e14d084",
+      "source": "local build of the NEXUSENA rebrand branch"
+    },
+    {
+      "asset": "docs/assets/smart-factory-mobile-375.png",
+      "pixel_size": [
+        375,
+        900
+      ],
+      "capture_method": "Playwright Chromium capture of this repository running locally; public CDN libraries served from the same npm packages; no editing or overlays",
+      "date": "2026-12-30",
+      "dataset_note": "Simulated industrial inputs plus offline benchmark evidence",
+      "sha256": "3c9cddb2c5aaee9306f99ffb5f3c6ee70ed2e96a7044fcf689f4c1764e0e2855",
+      "source": "local build of the NEXUSENA rebrand branch"
+    }
+  ]
+}

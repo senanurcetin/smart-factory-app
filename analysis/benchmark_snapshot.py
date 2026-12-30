@@ -1,4 +1,4 @@
-"""Read-only NEXUS benchmark snapshot from committed, separately scoped studies.
+"""Read-only NEXUSENA benchmark snapshot from committed, separately scoped studies.
 
 Never claims cloud freshness, live telemetry, model retraining or official
 source archive verification. No SDK, network calls or production file writes.
@@ -39,7 +39,7 @@ def _metric(value: object, name: str, *, maximum: float | None = None) -> float:
 
 
 def build_benchmark_snapshot(repo_root: Path) -> dict:
-    """Build an explicitly historic, explainable NEXUS analytical snapshot."""
+    """Build an explicitly historic, explainable NEXUSENA analytical snapshot."""
     root = Path(repo_root).resolve()
     manifest = load_manifest(root / "docs/data/smart-factory-source-manifest.json")
     sources = {row["id"]: row for row in manifest["datasets"]}
@@ -80,7 +80,7 @@ def build_benchmark_snapshot(repo_root: Path) -> dict:
         raise SnapshotError("Invalid holdout evaluation dimensions")
     return {
         "schema_version": 1,
-        "brand": "NEXUS Smart Factory",
+        "brand": "NEXUSENA Smart Factory",
         "data_origin": "committed_offline_case_studies",
         "bigquery_dataset_connected": False,
         "kaggle_source_version_verified": False,

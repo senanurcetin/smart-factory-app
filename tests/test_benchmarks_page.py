@@ -10,7 +10,7 @@ from benchmarks import load_benchmarks_context
 from layout import render_sidebar
 from main import app
 
-FAVICON = 'rel="icon" type="image/svg+xml" href="/static/nexus-official-x.svg"'
+FAVICON = 'rel="icon" type="image/svg+xml" href="/static/nexusena-official-x.svg"'
 
 
 class BenchmarksPageTests(unittest.TestCase):

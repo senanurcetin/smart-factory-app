@@ -30,11 +30,11 @@ BENCHMARKS_TEMPLATE = (
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="icon" type="image/svg+xml" href="/static/nexus-official-x.svg">
+    <link rel="icon" type="image/svg+xml" href="/static/nexusena-official-x.svg">
     <meta name="robots" content="noindex,follow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Benchmarks &amp; Data Quality | NEXUS Smart Factory</title>
+    <title>Benchmarks &amp; Data Quality | NEXUSENA Smart Factory</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap&family=Space+Grotesk:wght@500;600;700" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>"""
@@ -100,13 +100,13 @@ BENCHMARKS_TEMPLATE = (
         .flags li .status { min-width: 5.5em; }
         @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
     </style>
-    <link rel="stylesheet" href="/static/nexus-design.css">
-    <link rel="stylesheet" href="/static/nexus-analysis-workspace.css">
+    <link rel="stylesheet" href="/static/nexusena-design.css">
+    <link rel="stylesheet" href="/static/nexusena-analysis-workspace.css">
 </head>
 <body>
     {{ sidebar_html|safe }}
-    <main class="page nexus-workspace" id="main-content">
-        <div class="eyebrow">NEXUS / BENCHMARK INTELLIGENCE</div>
+    <main class="page nexusena-workspace" id="main-content">
+        <div class="eyebrow">NEXUSENA / BENCHMARK INTELLIGENCE</div>
         <h1>Benchmarks &amp; Data Quality</h1>
         <p class="lede">Offline benchmark results for the two shipped models and the lineage checks behind them, read from files committed in this repository.</p>
 

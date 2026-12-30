@@ -1,19 +1,19 @@
-# NEXUS Smart Factory — official identity integration
+# NEXUSENA Smart Factory — official identity integration
 
 ## Authoritative visual assets
 
 Source: connected Google Drive folder
-`Logo/NEXUS_Identity_2_0` (folder ID `1rU3QCrdwCdHB0tYVLIq0W6aPqpj3iOsY`).
+`Logo/NEXUSENA_Identity_2_0` (folder ID `1EYt0-f3k2uc-I23QbgDzJRD8PTNKJjyy`).
 
 The approved design is the **third Figma variant: signature spectrum X**.
 All four files are unmodified exports of the owner's approved assets.
 
 | Repository asset | Source file | Use |
 | --- | --- | --- |
-| `static/nexus-official-wordmark.png` | `NEXUS_Official_Transparent_Logo.png` | Shared sidebar; approved 1200 × 360 RGBA rasterization for cross-platform stable lettering |
-| `static/nexus-official-wordmark.svg` | `NEXUS_Official_Transparent_Logo.svg` | Preserved editable/vector original |
-| `static/nexus-official-x.svg` | `NEXUS_Official_X_Transparent.svg` | Favicon, Decision Studio rail and unobtrusive hero watermark |
-| `static/nexus-official-midnight.png` | `NEXUS_Official_Midnight_Logo.png` | Official 1200 × 440 dark-cover logo for GitHub README |
+| `static/nexusena-official-wordmark.png` | `NEXUSENA_Official_Transparent_Logo.png` | Shared sidebar; approved 1200 × 360 RGBA rasterization for cross-platform stable lettering |
+| `static/nexusena-official-wordmark.svg` | `NEXUSENA_Official_Transparent_Logo.svg` | Preserved editable/vector original |
+| `static/nexusena-official-x.svg` | `NEXUSENA_Official_X_Transparent.svg` | Favicon, Decision Studio rail and unobtrusive hero watermark |
+| `static/nexusena-official-midnight.png` | `NEXUSENA_Official_Midnight_Logo.png` | Official 1200 × 440 dark-cover logo for GitHub README |
 
 The approved palette is midnight `#0B0F19`, deep blue `#061524`,
 cyan `#00E0FF`, medium blue `#4EA8FF`, lavender `#8F9BFF`,
@@ -29,7 +29,7 @@ so the app can render them without loading Drive, Figma or image CDNs.
   shared sidebar, with a keyboard-focusable route back to the dashboard.
 - `main.py`, `case_study.py`, `rul_case_study.py`, and `settings.py`
   set the same branded X favicon.
-- `static/nexus-design.css` applies consistent spectrum accents, responsive
+- `static/nexusena-design.css` applies consistent spectrum accents, responsive
   logo sizing and focus-visible states. It preserves the stale-telemetry
   treatment and safety notices.
 - `static/decision-studio.html` replaces its placeholder "N" block with
@@ -44,7 +44,7 @@ changes do not connect to actual industrial equipment.
 ## Regression checks
 
 ```bash
-python -m unittest discover -s tests -p test_nexus_brand_identity.py -v
+python -m unittest discover -s tests -p test_nexusena_brand_identity.py -v
 ```
 
 Nine focused offline checks cover the SVG parser, RGBA signature, palette, navigation

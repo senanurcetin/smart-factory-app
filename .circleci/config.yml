@@ -98,7 +98,7 @@ jobs:
       - checkout
       - setup_remote_docker
       - run:
-          name: Build actual Render image and verify Flask routes and NEXUS assets
+          name: Build actual Render image and verify Flask routes and NEXUSENA assets
           command: |
             set -eu
             docker build -t smart-factory-app:smoke .
@@ -119,12 +119,12 @@ jobs:
             checks = {
                 "/api/data": "RiskScore",
                 "/api/benchmark-snapshot": "committed_offline_case_studies",
-                "/case-study": "nexus-factory-studio.css",
-                "/rul-case-study": "nexus-factory-studio.css",
+                "/case-study": "nexusena-factory-studio.css",
+                "/rul-case-study": "nexusena-factory-studio.css",
                 "/studio/maintenance": "decision-studio.css",
                 "/studio/rul": "decision-studio.css",
-                "/static/nexus-factory-studio.css": "nexus-maintenance-studio",
-                "/static/decision-studio.js": "NEXUS Decision Studio",
+                "/static/nexusena-factory-studio.css": "nexusena-maintenance-studio",
+                "/static/decision-studio.js": "NEXUSENA Decision Studio",
             }
             for path, marker in checks.items():
                 with urllib.request.urlopen("http://127.0.0.1:8080" + path, timeout=12) as response:

@@ -62,9 +62,7 @@ def check():
     locs = [n.text for n in ET.fromstring(sitemap).iter() if n.tag.endswith("loc")]
     assert locs == [site + route for _, route, _, _ in pages]
     manifest = json.loads(
-        (ROOT / "docs/assets/production_screenshot_provenance_20261014.json").read_text(
-            encoding="utf-8"
-        )
+        (ROOT / "docs/assets/screenshot_provenance_20261230.json").read_text(encoding="utf-8")
     )
     src_hashes = {p["asset"]: p["sha256"] for p in manifest["files"]}
     assert (ROOT / assets / "favicon.svg").is_file()

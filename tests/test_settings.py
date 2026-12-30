@@ -23,7 +23,7 @@ class SettingsRouteTests(unittest.TestCase):
         self.assertIn(b"Preferences", response.data)
         self.assertIn(b"Model Card", response.data)
 
-    def test_refresh_preference_matches_dashboard_polling_and_nexus_palette(self):
+    def test_refresh_preference_matches_dashboard_polling_and_nexusena_palette(self):
         client = app.test_client()
         settings_html = client.get("/settings").get_data(as_text=True)
         dashboard_html = client.get("/").get_data(as_text=True)

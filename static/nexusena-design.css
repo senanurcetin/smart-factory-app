@@ -1,23 +1,23 @@
-/* NEXUS portfolio design system — shared by the real Flask application.
+/* NEXUSENA portfolio design system — shared by the real Flask application.
    Presentation only: no inferred production data and no mock screenshots. */
 :root {
-  --nexus-night: #061324;
-  --nexus-midnight: #071829;
-  --nexus-card: #0d253d;
-  --nexus-surface: #12324e;
-  --nexus-line: #244764;
-  --nexus-blue: #4ea8ff;
-  --nexus-indigo: #487fd8;
-  --nexus-lavender: #8f9bff;
-  --nexus-ink: #f2f7ff;
-  --nexus-muted: #a9c0dd;
+  --nexusena-night: #061324;
+  --nexusena-midnight: #071829;
+  --nexusena-card: #0d253d;
+  --nexusena-surface: #12324e;
+  --nexusena-line: #244764;
+  --nexusena-blue: #4ea8ff;
+  --nexusena-indigo: #487fd8;
+  --nexusena-lavender: #8f9bff;
+  --nexusena-ink: #f2f7ff;
+  --nexusena-muted: #a9c0dd;
 }
 html { color-scheme: dark; }
 body {
   background: radial-gradient(ellipse at 85% 3%, rgba(78,168,255,.115), transparent 38%),
               radial-gradient(ellipse at 25% 85%, rgba(143,155,255,.065), transparent 42%),
-              var(--nexus-night) !important;
-  color: var(--nexus-ink);
+              var(--nexusena-night) !important;
+  color: var(--nexusena-ink);
 }
 .sidebar {
   background: linear-gradient(180deg, #06192d 0%, #081d33 52%, #061424 100%) !important;
@@ -35,19 +35,19 @@ body {
   border-bottom: 1px solid #234564;
   font-family: Inter, sans-serif !important;
 }
-.nexus-mark { color: var(--nexus-blue); font-size: .73rem; font-weight: 800; letter-spacing: .24em; }
-.nexus-product { color: var(--nexus-ink); font-size: 1.34rem; font-weight: 770; letter-spacing: -.032em; }
-.nexus-caption { color: #95b4d5; font-size: .62rem; font-weight: 680; letter-spacing: .12em; }
+.nexusena-mark { color: var(--nexusena-blue); font-size: .73rem; font-weight: 800; letter-spacing: .24em; }
+.nexusena-product { color: var(--nexusena-ink); font-size: 1.34rem; font-weight: 770; letter-spacing: -.032em; }
+.nexusena-caption { color: #95b4d5; font-size: .62rem; font-weight: 680; letter-spacing: .12em; }
 .sidebar-nav a { color: #b1c7e2 !important; border: 1px solid transparent; }
 .sidebar-nav a.active, .sidebar-nav a:hover {
   background: linear-gradient(92deg, rgba(43,119,217,.35), rgba(18,58,102,.29)) !important;
   color: #f7faff !important;
   border-color: rgba(78,168,255,.2);
 }
-.sidebar-nav a.active { box-shadow: inset 3px 0 0 var(--nexus-blue) !important; }
+.sidebar-nav a.active { box-shadow: inset 3px 0 0 var(--nexusena-blue) !important; }
 .sidebar-footer { border-top: 1px solid #234564; padding-top: 13px; }
 .sidebar-footer::after {
-  content: "NEXUS / DATA INTELLIGENCE";
+  content: "NEXUSENA / DATA INTELLIGENCE";
   color: #7495b8;
   font-size: .58rem;
   letter-spacing: .12em;
@@ -56,7 +56,7 @@ body {
 }
 .sidebar-nav a:focus-visible, .sidebar-toggle:focus-visible,
 a:focus-visible, button:focus-visible, select:focus-visible {
-  outline: 2px solid var(--nexus-blue);
+  outline: 2px solid var(--nexusena-blue);
   outline-offset: 3px;
 }
 .main-content .page-header {
@@ -80,20 +80,20 @@ a:focus-visible, button:focus-visible, select:focus-visible {
   border-radius: 50%;
   background: radial-gradient(circle, rgba(78,168,255,.25), transparent 70%);
 }
-.nexus-eyebrow, .nexus-section-label {
+.nexusena-eyebrow, .nexusena-section-label {
   color: #94c9ff;
   font-size: .72rem;
   font-weight: 750;
   letter-spacing: .15em;
   text-transform: uppercase;
 }
-.nexus-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
-.nexus-eyebrow::before { content: ""; width: 23px; height: 2px; background: var(--nexus-blue); }
-.nexus-eyebrow span { color: #afbdd7; font-weight: 550; letter-spacing: .11em; }
+.nexusena-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+.nexusena-eyebrow::before { content: ""; width: 23px; height: 2px; background: var(--nexusena-blue); }
+.nexusena-eyebrow span { color: #afbdd7; font-weight: 550; letter-spacing: .11em; }
 .main-content .page-title { font-size: clamp(1.85rem, 2.5vw, 2.65rem); font-weight: 780; letter-spacing: -.04em; }
 .main-content .page-subtitle { color: #becfe6; }
-.nexus-hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
-.nexus-hero-chips span {
+.nexusena-hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
+.nexusena-hero-chips span {
   padding: 7px 10px;
   background: rgba(8,27,47,.75);
   border: 1px solid rgba(101,160,227,.38);
@@ -103,11 +103,11 @@ a:focus-visible, button:focus-visible, select:focus-visible {
   font-weight: 700;
   letter-spacing: .055em;
 }
-.nexus-hero-chips span:nth-child(2) { border-color: rgba(143,155,255,.5); color: #d6d5ff; }
-.nexus-section-label { margin: 5px 0 16px; }
+.nexusena-hero-chips span:nth-child(2) { border-color: rgba(143,155,255,.5); color: #d6d5ff; }
+.nexusena-section-label { margin: 5px 0 16px; }
 .main-content .bento-card {
   background: linear-gradient(150deg, rgba(19,49,76,.97), rgba(9,28,48,.985));
-  border: 1px solid var(--nexus-line);
+  border: 1px solid var(--nexusena-line);
   border-radius: 16px;
   box-shadow: 0 14px 34px rgba(0,5,16,.21), inset 0 1px 0 rgba(191,217,255,.06);
 }
@@ -127,8 +127,8 @@ a:focus-visible, button:focus-visible, select:focus-visible {
 .main-content .source-label { color: #d4e2f4; }
 @media (max-width: 575px) {
   .main-content .page-header { padding: 20px 16px; }
-  .nexus-eyebrow { font-size: .62rem; }
-  .nexus-hero-chips span { font-size: .6rem; }
+  .nexusena-eyebrow { font-size: .62rem; }
+  .nexusena-hero-chips span { font-size: .6rem; }
   .main-content .kpi-card-value { font-size: 1.7rem; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -141,7 +141,7 @@ a:focus-visible, button:focus-visible, select:focus-visible {
   display: flex; align-items: center; justify-content: space-between;
   flex-wrap: wrap; gap: 7px; line-height: 1.3;
 }
-.nexus-data-chip {
+.nexusena-data-chip {
   display: inline-flex; align-items: center;
   flex-shrink: 0;
   border: 1px solid rgba(78,168,255,.34);
@@ -151,7 +151,7 @@ a:focus-visible, button:focus-visible, select:focus-visible {
   padding: 5px 8px;
   font-size: .59rem; letter-spacing: .055em; font-weight: 730;
 }
-.nexus-model-chip { border-color: rgba(143,155,255,.45); color: #d0d1ff; }
+.nexusena-model-chip { border-color: rgba(143,155,255,.45); color: #d0d1ff; }
 .main-content .chart-container {
   border-top: 1px solid rgba(124,168,217,.17);
   padding-top: 10px;
@@ -165,27 +165,27 @@ a:focus-visible, button:focus-visible, select:focus-visible {
   .main-content .chart-card { height: 365px; }
 }
 @media (max-width: 575px) {
-  .nexus-data-chip { font-size: .56rem; }
+  .nexusena-data-chip { font-size: .56rem; }
   .main-content .chart-card h5 { font-size: .93rem; }
 }
 
 /* Transport health is not the same as machine risk. Never present old
    readings as currently connected when the free-tier API is unavailable. */
-.nexus-stream-badge {
+.nexusena-stream-badge {
   display:inline-flex; align-items:center; gap:8px;
   border:1px solid rgba(132,178,226,.35); border-radius:8px;
   padding:7px 10px; background:rgba(7,27,48,.72);
   font-size:.68rem; font-weight:780; letter-spacing:.065em;
   color:#b6cde9; font-variant-numeric:tabular-nums;
 }
-.nexus-stream-dot { display:inline-block; flex:0 0 8px; width:8px; height:8px; border-radius:50%; background:#92a7c4; }
-.nexus-stream-badge[data-state="active"] { border-color:rgba(68,201,158,.44); color:#8ae6bc; }
-.nexus-stream-badge[data-state="active"] .nexus-stream-dot { background:#43c99d; box-shadow:0 0 12px rgba(67,201,157,.40); }
-.nexus-stream-badge[data-state="unavailable"] { border-color:rgba(246,185,95,.5); color:#ffd08a; }
-.nexus-stream-badge[data-state="unavailable"] .nexus-stream-dot { background:#f6b95f; }
+.nexusena-stream-dot { display:inline-block; flex:0 0 8px; width:8px; height:8px; border-radius:50%; background:#92a7c4; }
+.nexusena-stream-badge[data-state="active"] { border-color:rgba(68,201,158,.44); color:#8ae6bc; }
+.nexusena-stream-badge[data-state="active"] .nexusena-stream-dot { background:#43c99d; box-shadow:0 0 12px rgba(67,201,157,.40); }
+.nexusena-stream-badge[data-state="unavailable"] { border-color:rgba(246,185,95,.5); color:#ffd08a; }
+.nexusena-stream-badge[data-state="unavailable"] .nexusena-stream-dot { background:#f6b95f; }
 .main-content .report-actions { align-items:center; }
 @media(max-width:575px) {
-  .nexus-stream-badge { font-size:.61rem; line-height:1.4; }
+  .nexusena-stream-badge { font-size:.61rem; line-height:1.4; }
   .main-content .page-header .report-actions { gap:10px; }
 }
 
@@ -205,15 +205,15 @@ a:focus-visible, button:focus-visible, select:focus-visible {
 
 /* At portfolio capture sizes, editorial captions remain 11–12px
    instead of shrinking to unreadable decorative microtype. */
-.nexus-eyebrow,.nexus-section-label { font-size:.75rem;line-height:1.5; }
-.nexus-hero-chips span { font-size:.73rem;line-height:1.4; }
-.nexus-data-chip { font-size:.7rem;line-height:1.35; }
-.nexus-stream-badge { font-size:.72rem;line-height:1.45; }
+.nexusena-eyebrow,.nexusena-section-label { font-size:.75rem;line-height:1.5; }
+.nexusena-hero-chips span { font-size:.73rem;line-height:1.4; }
+.nexusena-data-chip { font-size:.7rem;line-height:1.35; }
+.nexusena-stream-badge { font-size:.72rem;line-height:1.45; }
 .sidebar-footer::after { font-size:.67rem;line-height:1.5; }
 .main-content .kpi-card-caption { font-size:.72rem;line-height:1.45; }
 @media(max-width:575px) {
-  .nexus-eyebrow,.nexus-section-label { font-size:.7rem; }
-  .nexus-hero-chips span,.nexus-data-chip,.nexus-stream-badge { font-size:.69rem; }
+  .nexusena-eyebrow,.nexusena-section-label { font-size:.7rem; }
+  .nexusena-hero-chips span,.nexusena-data-chip,.nexusena-stream-badge { font-size:.69rem; }
 }
 
 /* De-emphasize last-known values during transport outages.
@@ -233,33 +233,33 @@ body.sf-telemetry-stale .main-content #telemetry-clock {
   body.sf-telemetry-stale .main-content .kpi-card { transition:none!important; }
 }
 
-/* Official NEXUS Identity 2.0 — source: Google Drive Logo/NEXUS_Identity_2_0.
+/* Official NEXUSENA Identity 2.0 — source: Google Drive Logo/NEXUSENA_Identity_2_0.
    Keep application state legible; the gradient X is decorative only. */
 :root {
-  --nexus-night: #0b0f19;
-  --nexus-midnight: #061524;
-  --nexus-cyan: #00e0ff;
-  --nexus-blue: #4ea8ff;
-  --nexus-lavender: #8f9bff;
-  --nexus-violet: #6e55c6;
-  --nexus-silver: #b9c5ce;
-  --nexus-surface: #10283e;
+  --nexusena-night: #0b0f19;
+  --nexusena-midnight: #061524;
+  --nexusena-cyan: #00e0ff;
+  --nexusena-blue: #4ea8ff;
+  --nexusena-lavender: #8f9bff;
+  --nexusena-violet: #6e55c6;
+  --nexusena-silver: #b9c5ce;
+  --nexusena-surface: #10283e;
 }
-.sidebar-logo .nexus-brand-link {
+.sidebar-logo .nexusena-brand-link {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   max-width: 100%;
   gap: 3px;
   text-decoration: none;
-  color: var(--nexus-ink);
+  color: var(--nexusena-ink);
   border-radius: 10px;
 }
-.sidebar-logo .nexus-brand-link:focus-visible {
-  outline: 2px solid var(--nexus-cyan);
+.sidebar-logo .nexusena-brand-link:focus-visible {
+  outline: 2px solid var(--nexusena-cyan);
   outline-offset: 4px;
 }
-.sidebar-logo .nexus-brand-wordmark {
+.sidebar-logo .nexusena-brand-wordmark {
   display: block;
   width: min(196px, 100%);
   height: auto;
@@ -268,14 +268,14 @@ body.sf-telemetry-stale .main-content #telemetry-clock {
   object-position: left center;
   margin: -3px 0 1px -10px;
 }
-.sidebar-logo .nexus-product {
+.sidebar-logo .nexusena-product {
   font-family: 'Space Grotesk', Inter, sans-serif;
   font-size: 1.18rem;
   letter-spacing: -.024em;
 }
 .main-content .page-title { font-family: 'Space Grotesk', Inter, sans-serif; }
-.sidebar-logo .nexus-caption { color: var(--nexus-silver); font-size: .67rem; }
-.sidebar-logo .nexus-brand-link:hover .nexus-product { color: var(--nexus-cyan); }
+.sidebar-logo .nexusena-caption { color: var(--nexusena-silver); font-size: .67rem; }
+.sidebar-logo .nexusena-brand-link:hover .nexusena-product { color: var(--nexusena-cyan); }
 .main-content .page-header::before {
   content: "";
   pointer-events: none;
@@ -285,23 +285,23 @@ body.sf-telemetry-stale .main-content #telemetry-clock {
   top: 2px;
   right: 20px;
   opacity: .14;
-  background: url("/static/nexus-official-x.svg") center / contain no-repeat;
+  background: url("/static/nexusena-official-x.svg") center / contain no-repeat;
 }
 .main-content .page-header > * { position: relative; z-index: 1; }
-.nexus-eyebrow::before {
-  background: linear-gradient(90deg,var(--nexus-cyan),var(--nexus-lavender));
+.nexusena-eyebrow::before {
+  background: linear-gradient(90deg,var(--nexusena-cyan),var(--nexusena-lavender));
 }
 .sidebar-nav a.active {
-  box-shadow: inset 3px 0 0 var(--nexus-cyan) !important;
+  box-shadow: inset 3px 0 0 var(--nexusena-cyan) !important;
 }
 .sidebar-nav a:focus-visible, .sidebar-toggle:focus-visible,
 a:focus-visible, button:focus-visible, select:focus-visible {
-  outline-color: var(--nexus-cyan);
+  outline-color: var(--nexusena-cyan);
 }
 @media (max-width: 575px) {
   .main-content .page-header::before { width: 110px; right: -26px; opacity: .09; }
 }
 @media (forced-colors: active) {
-  .sidebar-logo .nexus-brand-link { border: 1px solid LinkText; }
+  .sidebar-logo .nexusena-brand-link { border: 1px solid LinkText; }
   .main-content .page-header::before { display: none; }
 }

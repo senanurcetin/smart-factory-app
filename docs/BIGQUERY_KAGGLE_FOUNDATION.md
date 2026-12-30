@@ -175,7 +175,7 @@ schema were checked, not a BigQuery provider-side dry run or authorization
 to load them. No Google Cloud SDK is imported or API called. It must
 **never** be described as actual BigQuery ingestion or a billing guard.
 
-## 7. NEXUS analytics API (historical-only)
+## 7. NEXUSENA analytics API (historical-only)
 
 `analysis.benchmark_snapshot.build_benchmark_snapshot` combines the
 already committed AI4I and FD001 results with **matching published
@@ -315,7 +315,7 @@ been read from, copied to, or validated inside those platforms.
 For the next authorized stage:
 
 1. Confirm exact BigQuery project, dataset region and GCP billing state.
-   A read-only `nexus-bq-readonly` identity cannot load or mutate tables.
+   A read-only `nexusena-bq-readonly` identity cannot load or mutate tables.
    If ingestion is approved, use a separately scoped **writer** identity,
    preferably through Workload Identity Federation/OIDC; never a committed
    service account JSON private key.
@@ -333,7 +333,7 @@ For the next authorized stage:
    app; **do not query BigQuery per anonymous dashboard request**.
 6. Run Ruff/Black, all offline tests, Chromium and container CI on the
    exact final PR head before merge, preserving the existing production
-   release gates and user-approved NEXUS branding.
+   release gates and user-approved NEXUSENA branding.
 
 No automation, job scheduler, live plant connector, new cloud dataset, new
 billing action or deployment is enabled by this documentation.

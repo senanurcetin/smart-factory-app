@@ -1,6 +1,6 @@
-<img src="static/nexus-official-midnight.png" alt="NEXUS — approved midnight spectrum X identity" width="160" align="right">
+<img src="static/nexusena-official-midnight.png" alt="NEXUSENA — approved midnight spectrum X identity" width="160" align="right">
 
-# NEXUS Smart Factory
+# NEXUSENA Smart Factory
 
 Predictive-maintenance analytics on the UCI AI4I 2020 dataset: a trained failure-risk model turns sensor telemetry into a **ranked maintenance work queue**, served through a Flask plant dashboard, with a separate NASA C-MAPSS remaining-useful-life (RUL) regression study. Built for maintenance and reliability teams (and the engineers reviewing this portfolio project) who need to decide which assets to inspect first.
 
@@ -25,9 +25,9 @@ First load after a quiet spell takes about a minute on the free Render tier: the
 
 The application includes **three synchronized, functioning time-series panels** for process temperature, tool wear and the trained classifier's risk score, plus an **OEE decomposition** showing Availability × Performance × Quality. The CSV export contains the Flask worker's **latest 240 shared simulated sensor readings scored by the trained model** (a rolling buffer), including an explicitly labelled *heuristic* RUL proxy. The export does **not** invent plant readings, company data or calibrated survival estimates. Data is created as visitors poll the shared demo endpoint. The CSV is **not isolated per visitor**; different worker processes can show different rolling buffers. A worker with no readings returns a header-only export.
 
-![Historical Render capture of the NEXUS Smart Factory dashboard with simulated risk trend, OEE and KPIs](docs/assets/smart-factory-dashboard.png)
+![Local-build capture of the NEXUSENA Smart Factory dashboard with simulated risk trend, OEE and KPIs](docs/assets/smart-factory-dashboard.png)
 
-*Historical 14 October 2026 capture; dashboard sensor/OEE data is simulated. See [Limitations](#limitations) for screenshot provenance.*
+*Local-build capture, 30 December 2026; dashboard sensor/OEE data is simulated. See [Limitations](#limitations) for screenshot provenance.*
 
 ## Quick start
 
@@ -67,7 +67,7 @@ On-screen trends use a short server-local time-of-day label; the newest reading 
 
 **Routes** (deployed from the committed `render.yaml` blueprint, Docker runtime on Render's free tier): [dashboard `/`](https://smart-factory-app.onrender.com/) · [AI4I case study `/case-study`](https://smart-factory-app.onrender.com/case-study) · [RUL case study `/rul-case-study`](https://smart-factory-app.onrender.com/rul-case-study) · [settings and model card `/settings`](https://smart-factory-app.onrender.com/settings). Hugging Face: [ONNX model card](https://huggingface.co/senanurcetin/ai4i-failure-hgb) and an [in-browser failure-risk demo](https://huggingface.co/spaces/senanurcetin/ai4i-failure-risk) (sliders, no server).
 
-All routes, including both Decision Studio pages, share the NEXUS navigation layout ([brand assets](docs/NEXUS_BRAND_INTEGRATION.md)); the sidebar collapses to an off-canvas menu below 900px. Accessibility basics: skip-to-content link, `aria-label`s and keyboard-operable controls.
+All routes, including both Decision Studio pages, share the NEXUSENA navigation layout ([brand assets](docs/NEXUSENA_BRAND_INTEGRATION.md)); the sidebar collapses to an off-canvas menu below 900px. Accessibility basics: skip-to-content link, `aria-label`s and keyboard-operable controls.
 
 **Why Render rather than Vercel:** Vercel's serverless Python functions have a ~250 MB unzipped size limit that this dependency stack is likely to exceed. Render (like Fly.io or Cloud Run) runs the existing Dockerfile as a container, so there is one build path for CI and production.
 
@@ -263,7 +263,7 @@ Python 3.11, Flask and gunicorn; Pandas, NumPy, SciPy and scikit-learn; SHAP (Tr
 smart-factory-app/
 ├── main.py, decision_studio.py        # Dashboard, API and AI4I/RUL Decision Studio routes
 ├── case_study.py, rul_case_study.py   # Case-study pages
-├── settings.py, layout.py             # Preferences + model card; shared accessible NEXUS navigation
+├── settings.py, layout.py             # Preferences + model card; shared accessible NEXUSENA navigation
 ├── analysis/
 │   ├── run_ai4i_case_study.py         # AI4I ML pipeline (downloads UCI dataset on first run)
 │   ├── run_cmapss_rul_case_study.py   # RUL regression pipeline (downloads NASA dataset on first run)
@@ -273,7 +273,7 @@ smart-factory-app/
 │   ├── _common.py                     # Shared helpers (to_float, write_json, model card)
 │   └── artifacts/                     # model.pkl (AI4I classifier), rul_model.pkl (C-MAPSS regressor)
 ├── docs/                              # Case studies, contracts, chart assets, JSON results
-├── static/                            # NEXUS CSS/JS + Decision Studio assets
+├── static/                            # NEXUSENA CSS/JS + Decision Studio assets
 ├── tests/                             # unittest suites + Playwright E2E
 ├── .circleci/config.yml               # Python, browser and Docker quality jobs
 ├── Dockerfile, render.yaml            # Multi-stage image; Render Blueprint (Docker runtime)
@@ -285,7 +285,7 @@ Offline data and model-governance modules in `analysis/`:
 - `source_registry.py`: verified-source manifest with separate archive and model-card DataFrame SHA-256 semantics. `ai4i_batch.py`, `fd001_batch.py`: checksum-pinned input validation and local JSONL. `kaggle_parity.py`: row/label parity of a Kaggle AI4I mirror against UCI. `bigquery_plan.py`, `bigquery_load_guard.py`: 5-table/4-view SQL plan and file/schema preflight. `bigquery_cloud_read.py`: optional read-only BigQuery dry runs, real reads gated, no writes. `stage_benchmarks.py`: one-shot local staging. `benchmark_snapshot.py`: report behind `/api/benchmark-snapshot` ([#43](https://github.com/senanurcetin/smart-factory-app/pull/43)).
 - `telemetry_monitor.py`: advisory PSI comparisons with source provenance ([#34](https://github.com/senanurcetin/smart-factory-app/pull/34)). `model_registry.py`: immutable SHA-256 model candidates and a manual promotion gate ([#38](https://github.com/senanurcetin/smart-factory-app/pull/38)). `rul_input_contract.py`: 48 ordered FD001 inputs from engine history ([#39](https://github.com/senanurcetin/smart-factory-app/pull/39)).
 
-NEXUS identity, accessible navigation and the dark Decision Studio came in [#40](https://github.com/senanurcetin/smart-factory-app/pull/40).
+NEXUSENA identity, accessible navigation and the dark Decision Studio came in [#40](https://github.com/senanurcetin/smart-factory-app/pull/40).
 
 ## Local Setup
 
@@ -381,7 +381,7 @@ CI runs on [CircleCI](https://app.circleci.com/pipelines/github/senanurcetin/sma
 - **Cost model.** Cost figures are illustrative; real maintenance economics vary by plant and equipment.
 - **SHAP.** Attributions use an interventional TreeExplainer with a 200-row background sample, an approximation of full-dataset Shapley values.
 - **BigQuery and Kaggle.** The integration is offline code, a SQL plan, data contracts and mocked provider tests. Kaggle source versions, official raw-file checksums, BigQuery IAM/billing and a real upload have not been verified. The adapter supports read-only dry runs and opt-in bounded SELECT; it performs no writes and does not enforce a global spending cap. `/api/benchmark-snapshot` serves committed offline results, not a live BigQuery, Kaggle or plant feed.
-- **Screenshots.** The images in this README were captured from Render on 14 October 2026 ([provenance](docs/assets/production_screenshot_provenance_20261014.json)) and predate later UI changes, including the NEXUS identity in PR #40.
+- **Screenshots.** The images in this README were captured from a local build on 30 December 2026 ([provenance](docs/assets/screenshot_provenance_20261230.json)), not from the Render deployment. The dashboard video is older and predates the NEXUSENA identity.
 - **Release status.** CI results and screenshots apply only to the revision they ran on. Check the commit's CircleCI status and the deployed Render SHA before treating a revision as released.
 
 ## License
