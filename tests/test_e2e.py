@@ -116,7 +116,9 @@ class E2ESmokeTests(unittest.TestCase):
             self.assertEqual(link.get_attribute("aria-label"), "NEXUSENA Smart Factory home")
             link.focus()
             self.assertTrue(link.evaluate("el => document.activeElement === el"))
-            self.assertEqual(page.locator(".nexusena-brand-wordmark").get_attribute("alt"), "NEXUSENA")
+            self.assertEqual(
+                page.locator(".nexusena-brand-wordmark").get_attribute("alt"), "NEXUSENA"
+            )
             self.assertEqual(console_errors, [])
         finally:
             page.close()
