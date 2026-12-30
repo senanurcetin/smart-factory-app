@@ -4,9 +4,9 @@ Public pages have route-specific canonical, title, description, Open Graph/Twitt
 
 | Public URL | Social JPEG | Verified source PNG | Source SHA-256 | File size |
 | --- | --- | --- | --- | ---: |
-| https://smart-factory-app.onrender.com/ | /assets/seo/factory-social.jpg | docs/assets/smart-factory-dashboard.png | a486686cea998008ad7592dd0a70f7145ce32cdbf5aa80af143e8a0a4579b2c2 | 128625 B |
-| https://smart-factory-app.onrender.com/case-study | /assets/seo/maintenance-social.jpg | docs/assets/smart-factory-maintenance.png | 9b4fe16ec9b53860ebcb8d0ce6fdd5cafbc83ecf21ce4f4f1210364de8236b45 | 158379 B |
-| https://smart-factory-app.onrender.com/rul-case-study | /assets/seo/rul-social.jpg | docs/assets/smart-factory-rul.png | 13638eb5a768b8b4d05bcdd1bfcccb2ae1506f978f953ac2b5600fb22cbd2905 | 136358 B |
+| https://smart-factory-app.onrender.com/ | /assets/seo/factory-social.jpg | docs/assets/smart-factory-dashboard.png | dafbc813fb77ed24862494e4c8e3e8fbd1885b674aa0ed83bcab9b7a56bf0c5e | 119695 B |
+| https://smart-factory-app.onrender.com/case-study | /assets/seo/maintenance-social.jpg | docs/assets/smart-factory-maintenance.png | 2a7ad9eb98a0eaaf4b69beb9f21685bf120ded06ca319a8631a93241e414ec6e | 105784 B |
+| https://smart-factory-app.onrender.com/rul-case-study | /assets/seo/rul-social.jpg | docs/assets/smart-factory-rul.png | c83cc0196befaf2bf1a2f426fd4e70d0d91825911aeebfa863f718bb9e14d084 | 101823 B |
 
 ## Interpretation and maintenance
 

@@ -1,4 +1,4 @@
-/* NEXUS Decision Studio — no synthetic demo numbers.
+/* NEXUSENA Decision Studio — no synthetic demo numbers.
  * Renders only authenticated source artifacts exposed by existing Flask JSON APIs.
  * This interface is independent from case_study.py and rul_case_study.py templates.
  */

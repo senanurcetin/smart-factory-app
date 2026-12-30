@@ -1,4 +1,4 @@
-"""NEXUS brand integration contracts: files, accessibility and page parity.
+"""NEXUSENA brand integration contracts: files, accessibility and page parity.
 
 Pure offline checks; no Flask server, Google Drive requests or network traffic.
 """
@@ -14,12 +14,12 @@ from layout import render_sidebar
 ROOT = Path(__file__).resolve().parents[1]
 STATIC = ROOT / "static"
 NAMESPACE = "{http://www.w3.org/2000/svg}"
-FAVICON = 'rel="icon" type="image/svg+xml" href="/static/nexus-official-x.svg"'
+FAVICON = 'rel="icon" type="image/svg+xml" href="/static/nexusena-official-x.svg"'
 
 
-class NexusBrandIdentityTests(unittest.TestCase):
+class NexusenaBrandIdentityTests(unittest.TestCase):
     def test_approved_logos_are_real_parseable_svg(self):
-        for name in ("nexus-official-wordmark.svg", "nexus-official-x.svg"):
+        for name in ("nexusena-official-wordmark.svg", "nexusena-official-x.svg"):
             with self.subTest(asset=name):
                 root = ET.parse(STATIC / name).getroot()
                 self.assertEqual(root.tag, NAMESPACE + "svg")
@@ -30,20 +30,20 @@ class NexusBrandIdentityTests(unittest.TestCase):
                 self.assertNotIn("foreignObject", tags)
 
     def test_approved_wordmark_png_is_full_size_rgba(self):
-        image = (STATIC / "nexus-official-wordmark.png").read_bytes()
+        image = (STATIC / "nexusena-official-wordmark.png").read_bytes()
         self.assertEqual(image[:8], bytes.fromhex("89504e470d0a1a0a"))
         self.assertEqual(int.from_bytes(image[16:20], "big"), 1200)
         self.assertEqual(int.from_bytes(image[20:24], "big"), 360)
         self.assertEqual(image[25], 6, "Official wordmark needs RGBA transparency")
 
     def test_approved_midnight_cover_is_valid_png(self):
-        image = (STATIC / "nexus-official-midnight.png").read_bytes()
+        image = (STATIC / "nexusena-official-midnight.png").read_bytes()
         self.assertEqual(image[:8], bytes.fromhex("89504e470d0a1a0a"))
         self.assertEqual(int.from_bytes(image[16:20], "big"), 1200)
         self.assertEqual(int.from_bytes(image[20:24], "big"), 440)
 
-    def test_brand_gradient_matches_approved_nexus_palette(self):
-        for name in ("nexus-official-wordmark.svg", "nexus-official-x.svg"):
+    def test_brand_gradient_matches_approved_nexusena_palette(self):
+        for name in ("nexusena-official-wordmark.svg", "nexusena-official-x.svg"):
             with self.subTest(asset=name):
                 source = (STATIC / name).read_text(encoding="utf-8")
                 for color in ("#00E0FF", "#4EA8FF", "#8F9BFF", "#6E55C6"):
@@ -53,9 +53,9 @@ class NexusBrandIdentityTests(unittest.TestCase):
         for page in ("dashboard", "case-study", "rul-case-study", "settings"):
             with self.subTest(page=page):
                 html = render_sidebar(page)
-                self.assertIn('src="/static/nexus-official-wordmark.png"', html)
-                self.assertIn('alt="NEXUS"', html)
-                self.assertIn('class="nexus-brand-link" href="/"', html)
+                self.assertIn('src="/static/nexusena-official-wordmark.png"', html)
+                self.assertIn('alt="NEXUSENA"', html)
+                self.assertIn('class="nexusena-brand-link" href="/"', html)
                 self.assertIn("Skip to content", html)
                 self.assertIn('aria-label="Primary"', html)
 
@@ -68,14 +68,14 @@ class NexusBrandIdentityTests(unittest.TestCase):
         html = (STATIC / "decision-studio.html").read_text(encoding="utf-8")
         css = (STATIC / "decision-studio.css").read_text(encoding="utf-8")
         self.assertIn(FAVICON, html)
-        self.assertIn('src="/static/nexus-official-x.svg"', html)
-        self.assertIn('alt="NEXUS"', html)
+        self.assertIn('src="/static/nexusena-official-x.svg"', html)
+        self.assertIn('alt="NEXUSENA"', html)
         self.assertIn("#0b0f19", css)
         self.assertIn("color-scheme: dark", css)
 
     def test_brand_styles_do_not_hide_telemetry_provenance(self):
-        css = (STATIC / "nexus-design.css").read_text(encoding="utf-8")
-        self.assertIn("nexus-brand-wordmark", css)
+        css = (STATIC / "nexusena-design.css").read_text(encoding="utf-8")
+        self.assertIn("nexusena-brand-wordmark", css)
         self.assertIn("body.sf-telemetry-stale", css)
         self.assertIn("prefers-reduced-motion", css)
 

@@ -87,46 +87,46 @@ class E2ESmokeTests(unittest.TestCase):
         page.goto(f"{BASE_URL}{path}", wait_until="networkidle")
         return page, console_errors
 
-    def test_official_nexus_brand_assets_render_on_all_pages(self):
+    def test_official_nexusena_brand_assets_render_on_all_pages(self):
         for route in ("/", "/case-study", "/rul-case-study", "/settings"):
             with self.subTest(route=route):
                 page, console_errors = self._open(route)
                 try:
-                    logo = page.locator(".sidebar-logo img.nexus-brand-wordmark")
+                    logo = page.locator(".sidebar-logo img.nexusena-brand-wordmark")
                     self.assertEqual(logo.count(), 1)
                     self.assertTrue(
                         logo.evaluate("image => image.complete && image.naturalWidth > 0")
                     )
                     self.assertEqual(
                         page.locator('link[rel="icon"]').get_attribute("href"),
-                        "/static/nexus-official-x.svg",
+                        "/static/nexusena-official-x.svg",
                     )
                     self.assertEqual(console_errors, [])
                 finally:
                     page.close()
 
-    def test_mobile_nexus_logo_is_keyboard_focusable(self):
+    def test_mobile_nexusena_logo_is_keyboard_focusable(self):
         page, console_errors = self._open("/")
         try:
             page.set_viewport_size({"width": 375, "height": 812})
             page.locator("#sidebar-toggle").click()
-            link = page.locator(".nexus-brand-link")
+            link = page.locator(".nexusena-brand-link")
             self.assertTrue(link.is_visible())
             self.assertEqual(link.get_attribute("href"), "/")
-            self.assertEqual(link.get_attribute("aria-label"), "NEXUS Smart Factory home")
+            self.assertEqual(link.get_attribute("aria-label"), "NEXUSENA Smart Factory home")
             link.focus()
             self.assertTrue(link.evaluate("el => document.activeElement === el"))
-            self.assertEqual(page.locator(".nexus-brand-wordmark").get_attribute("alt"), "NEXUS")
+            self.assertEqual(page.locator(".nexusena-brand-wordmark").get_attribute("alt"), "NEXUSENA")
             self.assertEqual(console_errors, [])
         finally:
             page.close()
 
-    def test_official_nexus_x_is_visible_in_decision_studio(self):
+    def test_official_nexusena_x_is_visible_in_decision_studio(self):
         for route in ("/studio/maintenance", "/studio/rul"):
             with self.subTest(route=route):
                 page, console_errors = self._open(route)
                 try:
-                    icon = page.locator(".rail img.nexus-studio-x")
+                    icon = page.locator(".rail img.nexusena-studio-x")
                     self.assertEqual(icon.count(), 1)
                     self.assertTrue(
                         icon.evaluate("image => image.complete && image.naturalWidth > 0")
@@ -158,18 +158,18 @@ class E2ESmokeTests(unittest.TestCase):
         finally:
             page.close()
 
-    def test_nexus_executive_design_at_1440_and_optional_screenshot(self):
+    def test_nexusena_executive_design_at_1440_and_optional_screenshot(self):
         page, console_errors = self._open("/")
         try:
             page.set_viewport_size({"width": 1440, "height": 900})
             page.wait_for_function(
-                "() => document.querySelector('#nexus-stream-badge').dataset.state === 'active'",
+                "() => document.querySelector('#nexusena-stream-badge').dataset.state === 'active'",
                 timeout=15000,
             )
-            self.assertTrue(page.is_visible(".nexus-eyebrow"))
-            self.assertTrue(page.is_visible(".nexus-hero-chips"))
+            self.assertTrue(page.is_visible(".nexusena-eyebrow"))
+            self.assertTrue(page.is_visible(".nexusena-hero-chips"))
             self.assertTrue(page.is_visible("#riskChart"))
-            self.assertTrue(page.is_visible("#nexus-stream-badge"))
+            self.assertTrue(page.is_visible("#nexusena-stream-badge"))
             self.assertTrue(page.is_visible('a[href="/api/report.csv"]'))
             # A single data point makes genuine charts look empty in screenshots.
             page.wait_for_function(
@@ -187,7 +187,7 @@ class E2ESmokeTests(unittest.TestCase):
         finally:
             page.close()
 
-    def test_nexus_mobile_menu_keyboard_navigation_and_overflow(self):
+    def test_nexusena_mobile_menu_keyboard_navigation_and_overflow(self):
         page, console_errors = self._open("/")
         try:
             page.set_viewport_size({"width": 375, "height": 812})
@@ -220,17 +220,17 @@ class E2ESmokeTests(unittest.TestCase):
         finally:
             page.close()
 
-    def test_nexus_stale_metrics_are_visibly_distinct_on_api_failure(self):
+    def test_nexusena_stale_metrics_are_visibly_distinct_on_api_failure(self):
         page = self.browser.new_page(viewport={"width": 1440, "height": 900})
         self.addCleanup(page.close)
         page.route("**/api/data", lambda route: route.abort("failed"))
         page.goto(BASE_URL + "/", wait_until="load")
         page.wait_for_function(
-            "() => document.getElementById('nexus-stream-badge').dataset.state === 'unavailable'",
+            "() => document.getElementById('nexusena-stream-badge').dataset.state === 'unavailable'",
             timeout=15000,
         )
         self.assertTrue(page.evaluate("document.body.classList.contains('sf-telemetry-stale')"))
-        self.assertIn("STREAM UNAVAILABLE", page.locator("#nexus-stream-label").inner_text())
+        self.assertIn("STREAM UNAVAILABLE", page.locator("#nexusena-stream-label").inner_text())
         output = os.environ.get("E2E_SCREENSHOT_DIR")
         if output:
             Path(output).mkdir(parents=True, exist_ok=True)

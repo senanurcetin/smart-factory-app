@@ -85,15 +85,15 @@ HTML_TEMPLATE = (
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEXUS Smart Factory | Industrial Analytics Dashboard</title>
-    <link rel="icon" type="image/svg+xml" href="/static/nexus-official-x.svg">
+    <title>NEXUSENA Smart Factory | Industrial Analytics Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="/static/nexusena-official-x.svg">
     <meta name="description" content="Simulated AI4I industrial telemetry scored by a trained failure-risk model. Live demo, not actual plant equipment readings.">
     <meta name="robots" content="index,follow,max-image-preview:large">
     <meta name="theme-color" content="#071829">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="NEXUS">
+    <meta property="og:site_name" content="NEXUSENA">
     <meta property="og:locale" content="en_US">
-    <meta property="og:title" content="NEXUS Smart Factory | Industrial Analytics Dashboard">
+    <meta property="og:title" content="NEXUSENA Smart Factory | Industrial Analytics Dashboard">
     <meta property="og:description" content="Simulated AI4I industrial telemetry scored by a trained failure-risk model. Live demo, not actual plant equipment readings.">
     <meta property="og:url" content="https://smart-factory-app.onrender.com/">
     <meta property="og:image" content="https://smart-factory-app.onrender.com/assets/seo/factory-social.jpg">
@@ -103,11 +103,11 @@ HTML_TEMPLATE = (
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:alt" content="Simulated Smart Factory risk scoring dashboard">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="NEXUS Smart Factory | Industrial Analytics Dashboard">
+    <meta name="twitter:title" content="NEXUSENA Smart Factory | Industrial Analytics Dashboard">
     <meta name="twitter:description" content="Simulated AI4I industrial telemetry scored by a trained failure-risk model. Live demo, not actual plant equipment readings.">
     <meta name="twitter:image" content="https://smart-factory-app.onrender.com/assets/seo/factory-social.jpg">
     <link rel="canonical" href="https://smart-factory-app.onrender.com/">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"NEXUS Smart Factory | Industrial Analytics Dashboard","description":"Simulated AI4I industrial telemetry scored by a trained failure-risk model. Live demo, not actual plant equipment readings.","url":"https://smart-factory-app.onrender.com/","isPartOf":{"@type":"WebSite","name":"NEXUS","url":"https://smart-factory-app.onrender.com/"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://smart-factory-app.onrender.com/assets/seo/factory-social.jpg"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"NEXUSENA Smart Factory | Industrial Analytics Dashboard","description":"Simulated AI4I industrial telemetry scored by a trained failure-risk model. Live demo, not actual plant equipment readings.","url":"https://smart-factory-app.onrender.com/","isPartOf":{"@type":"WebSite","name":"NEXUSENA","url":"https://smart-factory-app.onrender.com/"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://smart-factory-app.onrender.com/assets/seo/factory-social.jpg"}}</script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -349,7 +349,7 @@ HTML_TEMPLATE = (
         }
 
     </style>
-    <link rel="stylesheet" href="/static/nexus-design.css">
+    <link rel="stylesheet" href="/static/nexusena-design.css">
 </head>
 <body>
     {{ sidebar_html|safe }}
@@ -362,11 +362,11 @@ HTML_TEMPLATE = (
 
     <main class="main-content" id="main-content">
         <div class="page-header">
-            <div class="nexus-eyebrow">NEXUS / INDUSTRIAL INTELLIGENCE <span>01 — OPERATIONS</span></div>
+            <div class="nexusena-eyebrow">NEXUSENA / INDUSTRIAL INTELLIGENCE <span>01 — OPERATIONS</span></div>
             <h1 class="page-title">Industrial Analytics Dashboard</h1>
             <p class="page-subtitle">AI4I-simulated telemetry · trained model risk scoring · transparent KPI definitions</p>
-            <div class="nexus-hero-chips" aria-label="Data classification"><span>SIMULATED SENSOR STREAM</span><span>TRAINED ML CLASSIFIER</span><span>NOT REAL PLANT DATA</span></div>
-            <div class="report-actions"><span class="nexus-stream-badge" id="nexus-stream-badge" data-state="connecting" role="status" aria-live="polite"><span class="nexus-stream-dot" aria-hidden="true"></span><span id="nexus-stream-label">CONNECTING TO DEMO STREAM</span></span><span class="source-label">SIMULATED PLANT DATA + TRAINED ML MODEL · SHARED DEMO STREAM</span><a class="btn btn-outline-primary" href="/api/report.csv" download="smart-factory-demo-telemetry.csv"><i class="fas fa-file-csv me-2" aria-hidden="true"></i>Export shared demo readings (CSV)</a><span id="telemetry-clock" class="text-muted small" aria-live="polite">Awaiting a simulated reading</span></div>
+            <div class="nexusena-hero-chips" aria-label="Data classification"><span>SIMULATED SENSOR STREAM</span><span>TRAINED ML CLASSIFIER</span><span>NOT REAL PLANT DATA</span></div>
+            <div class="report-actions"><span class="nexusena-stream-badge" id="nexusena-stream-badge" data-state="connecting" role="status" aria-live="polite"><span class="nexusena-stream-dot" aria-hidden="true"></span><span id="nexusena-stream-label">CONNECTING TO DEMO STREAM</span></span><span class="source-label">SIMULATED PLANT DATA + TRAINED ML MODEL · SHARED DEMO STREAM</span><a class="btn btn-outline-primary" href="/api/report.csv" download="smart-factory-demo-telemetry.csv"><i class="fas fa-file-csv me-2" aria-hidden="true"></i>Export shared demo readings (CSV)</a><span id="telemetry-clock" class="text-muted small" aria-live="polite">Awaiting a simulated reading</span></div>
         </div>
         <div class="dashboard-intro">
             <i class="fas fa-circle-info"></i>
@@ -375,7 +375,7 @@ HTML_TEMPLATE = (
                 <a href="/case-study">Case Study</a> (PR-AUC 0.90 on held-out data). The <strong>Failure Risk Score</strong> is computed by the trained classifier on synthetic sensors; the <strong>RUL Proxy</strong> is a risk-derived heuristic, <em>not</em> a calibrated remaining-life regression. OEE, production and costs use simulated plant counters. For actual evaluated regression, open the RUL Case Study.
             </p>
         </div>
-        <div class="nexus-section-label">01 / LIVE OPERATIONS OVERVIEW</div>
+        <div class="nexusena-section-label">01 / LIVE OPERATIONS OVERVIEW</div>
         <div class="row g-4">
             <!-- KPI ROW with fixed height cards -->
             <div class="col-lg-3 col-6"><div class="bento-card kpi-card text-center"><div class="kpi-card-title">Failure Risk Score <span class="risk-badge" id="kpi-risk-badge">--</span></div><div class="kpi-card-value" id="kpi-risk">—</div><div class="kpi-card-caption is-model"><i class="fas fa-robot"></i> Live model output</div></div></div>
@@ -384,11 +384,11 @@ HTML_TEMPLATE = (
             <div class="col-lg-3 col-6"><div class="bento-card kpi-card text-center"><div class="kpi-card-title">Net Production</div><div class="kpi-card-value" id="kpi-prod">—</div><div class="kpi-card-caption is-sim"><i class="fas fa-shuffle"></i> Simulated telemetry</div></div></div>
 
             <!-- CHART ROW with fixed height cards and containers -->
-            <div class="col-lg-6"><div class="bento-card chart-card"><h5>Real-time Temperature Analysis <span class="nexus-data-chip">SIMULATED INPUT · °C</span></h5><p class="small text-muted mb-2">Process temperature (model input)</p><div class="chart-container"><canvas id="tempChart" role="img" aria-label="Temperature over simulated time"></canvas></div></div></div>
-            <div class="col-lg-6"><div class="bento-card chart-card"><h5>Real-time Tool Wear Analysis <span class="nexus-data-chip">SIMULATED INPUT · MIN</span></h5><p class="small text-muted mb-2">Tool wear accumulation (model input)</p><div class="chart-container"><canvas id="vibrationChart" role="img" aria-label="Tool wear over simulated time"></canvas></div></div></div>
+            <div class="col-lg-6"><div class="bento-card chart-card"><h5>Real-time Temperature Analysis <span class="nexusena-data-chip">SIMULATED INPUT · °C</span></h5><p class="small text-muted mb-2">Process temperature (model input)</p><div class="chart-container"><canvas id="tempChart" role="img" aria-label="Temperature over simulated time"></canvas></div></div></div>
+            <div class="col-lg-6"><div class="bento-card chart-card"><h5>Real-time Tool Wear Analysis <span class="nexusena-data-chip">SIMULATED INPUT · MIN</span></h5><p class="small text-muted mb-2">Tool wear accumulation (model input)</p><div class="chart-container"><canvas id="vibrationChart" role="img" aria-label="Tool wear over simulated time"></canvas></div></div></div>
 
             <!-- Model outputs and OEE calculation are bound to the same API stream -->
-            <div class="col-lg-8"><div class="bento-card chart-card"><h5>Model Risk Score Trend <span class="nexus-data-chip nexus-model-chip">MODEL OUTPUT · 0–100</span></h5><p class="small text-muted mb-2">Trained AI4I classifier score on synthetic sensors. Higher means more model-assessed risk; not a calibrated failure probability.</p><div class="chart-container"><canvas id="riskChart" aria-label="Model risk score trend over simulated timestamps" role="img"></canvas></div></div></div>
+            <div class="col-lg-8"><div class="bento-card chart-card"><h5>Model Risk Score Trend <span class="nexusena-data-chip nexusena-model-chip">MODEL OUTPUT · 0–100</span></h5><p class="small text-muted mb-2">Trained AI4I classifier score on synthetic sensors. Higher means more model-assessed risk; not a calibrated failure probability.</p><div class="chart-container"><canvas id="riskChart" aria-label="Model risk score trend over simulated timestamps" role="img"></canvas></div></div></div>
             <div class="col-lg-4"><div class="bento-card chart-card"><h5>OEE Decomposition</h5><p class="small text-muted">Availability × Performance × Quality</p><div class="metric-breakdown">
               <div class="metric"><div class="metric-row"><span>Availability</span><strong id="oee-availability">—</strong></div><div class="progress"><div class="progress-bar" id="oee-availability-bar" style="width:0%"></div></div></div>
               <div class="metric"><div class="metric-row"><span>Performance</span><strong id="oee-performance">—</strong></div><div class="progress"><div class="progress-bar" id="oee-performance-bar" style="width:0%"></div></div></div>
@@ -584,8 +584,8 @@ HTML_TEMPLATE = (
         // Reflect transport health separately from the model failure-risk score:
         // cached measurements are not proof that the stream is still connected.
         function setStreamState(state, text) {
-            const badge = document.getElementById('nexus-stream-badge');
-            const label = document.getElementById('nexus-stream-label');
+            const badge = document.getElementById('nexusena-stream-badge');
+            const label = document.getElementById('nexusena-stream-label');
             if (badge) badge.dataset.state = state;
             if (label) label.textContent = text;
             document.body.classList.toggle('sf-telemetry-stale', state === 'unavailable');

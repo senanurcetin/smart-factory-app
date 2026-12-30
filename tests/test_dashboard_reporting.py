@@ -84,24 +84,24 @@ class SessionReportTests(unittest.TestCase):
             with self.subTest(contract=contract):
                 self.assertIn(contract, html)
 
-    def test_nexus_dashboard_uses_real_shared_portfolio_design(self):
+    def test_nexusena_dashboard_uses_real_shared_portfolio_design(self):
         from layout import render_sidebar
 
         html = self.client.get("/").get_data(as_text=True)
-        self.assertIn('href="/static/nexus-design.css"', html)
-        self.assertIn("NEXUS / INDUSTRIAL INTELLIGENCE", html)
+        self.assertIn('href="/static/nexusena-design.css"', html)
+        self.assertIn("NEXUSENA / INDUSTRIAL INTELLIGENCE", html)
         self.assertIn("NOT REAL PLANT DATA", html)
-        self.assertIn("nexus-hero-chips", html)
-        self.assertIn("nexus-section-label", html)
-        self.assertIn('class="nexus-data-chip"', html)
+        self.assertIn("nexusena-hero-chips", html)
+        self.assertIn("nexusena-section-label", html)
+        self.assertIn('class="nexusena-data-chip"', html)
         self.assertIn('id="tempChart" role="img"', html)
         self.assertIn('id="vibrationChart" role="img"', html)
         self.assertIn("interaction: { intersect: false, mode: 'index' }", html)
         sidebar = render_sidebar("dashboard")
-        self.assertIn('class="nexus-brand-wordmark"', sidebar)
-        self.assertIn('src="/static/nexus-official-wordmark.png"', sidebar)
-        self.assertIn('alt="NEXUS"', sidebar)
-        self.assertIn('class="nexus-product">Smart Factory', sidebar)
+        self.assertIn('class="nexusena-brand-wordmark"', sidebar)
+        self.assertIn('src="/static/nexusena-official-wordmark.png"', sidebar)
+        self.assertIn('alt="NEXUSENA"', sidebar)
+        self.assertIn('class="nexusena-product">Smart Factory', sidebar)
         self.assertIn('href="/" class="active"', sidebar)
         self.assertIn('aria-controls="sidebar"', sidebar)
         self.assertIn("event.key === 'Escape'", sidebar)
@@ -110,7 +110,7 @@ class SessionReportTests(unittest.TestCase):
 
     def test_stream_connection_is_distinct_from_scored_machine_risk(self):
         html = self.client.get("/").get_data(as_text=True)
-        self.assertIn('id="nexus-stream-badge" data-state="connecting"', html)
+        self.assertIn('id="nexusena-stream-badge" data-state="connecting"', html)
         self.assertIn("setStreamState('active', 'SIMULATED STREAM CONNECTED')", html)
         self.assertIn("setStreamState('unavailable', 'STREAM UNAVAILABLE", html)
         self.assertIn("prior values may be stale", html)

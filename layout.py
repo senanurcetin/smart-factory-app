@@ -133,11 +133,11 @@ def render_sidebar(active: str) -> str:
     <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
     <div class="sidebar" id="sidebar">
         <div class="sidebar-logo">
-            <a class="nexus-brand-link" href="/" aria-label="NEXUS Smart Factory home">
-                <img class="nexus-brand-wordmark" src="/static/nexus-official-wordmark.png"
-                     alt="NEXUS" width="196" height="59" decoding="async">
-                <span class="nexus-product">Smart Factory</span>
-                <span class="nexus-caption">INDUSTRIAL INTELLIGENCE</span>
+            <a class="nexusena-brand-link" href="/" aria-label="NEXUSENA Smart Factory home">
+                <img class="nexusena-brand-wordmark" src="/static/nexusena-official-wordmark.png"
+                     alt="NEXUSENA" width="196" height="59" decoding="async">
+                <span class="nexusena-product">Smart Factory</span>
+                <span class="nexusena-caption">INDUSTRIAL INTELLIGENCE</span>
             </a>
         </div>
         <nav class="sidebar-nav" aria-label="Primary">

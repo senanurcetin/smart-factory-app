@@ -25,12 +25,12 @@ CASE_STUDY_TEMPLATE = (
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Factory Predictive Maintenance | AI4I Case Study</title>
-    <link rel="icon" type="image/svg+xml" href="/static/nexus-official-x.svg">
+    <link rel="icon" type="image/svg+xml" href="/static/nexusena-official-x.svg">
     <meta name="description" content="Source-backed AI4I predictive maintenance model and risk-ranked holdout review queues. Offline evaluation, not deployed plant alerts.">
     <meta name="robots" content="index,follow,max-image-preview:large">
     <meta name="theme-color" content="#071829">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="NEXUS">
+    <meta property="og:site_name" content="NEXUSENA">
     <meta property="og:locale" content="en_US">
     <meta property="og:title" content="Smart Factory Predictive Maintenance | AI4I Case Study">
     <meta property="og:description" content="Source-backed AI4I predictive maintenance model and risk-ranked holdout review queues. Offline evaluation, not deployed plant alerts.">
@@ -46,7 +46,7 @@ CASE_STUDY_TEMPLATE = (
     <meta name="twitter:description" content="Source-backed AI4I predictive maintenance model and risk-ranked holdout review queues. Offline evaluation, not deployed plant alerts.">
     <meta name="twitter:image" content="https://smart-factory-app.onrender.com/assets/seo/maintenance-social.jpg">
     <link rel="canonical" href="https://smart-factory-app.onrender.com/case-study">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Smart Factory Predictive Maintenance | AI4I Case Study","description":"Source-backed AI4I predictive maintenance model and risk-ranked holdout review queues. Offline evaluation, not deployed plant alerts.","url":"https://smart-factory-app.onrender.com/case-study","isPartOf":{"@type":"WebSite","name":"NEXUS","url":"https://smart-factory-app.onrender.com/"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://smart-factory-app.onrender.com/assets/seo/maintenance-social.jpg"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Smart Factory Predictive Maintenance | AI4I Case Study","description":"Source-backed AI4I predictive maintenance model and risk-ranked holdout review queues. Offline evaluation, not deployed plant alerts.","url":"https://smart-factory-app.onrender.com/case-study","isPartOf":{"@type":"WebSite","name":"NEXUSENA","url":"https://smart-factory-app.onrender.com/"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://smart-factory-app.onrender.com/assets/seo/maintenance-social.jpg"}}</script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap&family=Space+Grotesk:wght@500;600;700" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>"""
@@ -238,13 +238,13 @@ CASE_STUDY_TEMPLATE = (
             .grid { grid-template-columns: 1fr; }
         }
     </style>
-    <link rel="stylesheet" href="/static/nexus-design.css">
-    <link rel="stylesheet" href="/static/nexus-analysis-workspace.css">
-    <link rel="stylesheet" href="/static/nexus-factory-studio.css">
+    <link rel="stylesheet" href="/static/nexusena-design.css">
+    <link rel="stylesheet" href="/static/nexusena-analysis-workspace.css">
+    <link rel="stylesheet" href="/static/nexusena-factory-studio.css">
 </head>
 <body>
     {{ sidebar_html|safe }}
-    <main class="page nexus-workspace nexus-maintenance-studio" id="main-content">
+    <main class="page nexusena-workspace nexusena-maintenance-studio" id="main-content">
         <nav class="workspace-nav" aria-label="AI4I workspace chapters">
             <a href="#workspace-overview">Overview</a>
             <a href="#workspace-exploration">Signals</a>
@@ -255,7 +255,7 @@ CASE_STUDY_TEMPLATE = (
         </nav>
         <section class="maintenance-console" id="workspace-overview" aria-label="Predictive maintenance decision workspace">
             <div class="maintenance-console-intro">
-                <div class="studio-overline">NEXUS / OPERATIONS INTELLIGENCE <span>01 — MAINTENANCE STRATEGY</span></div>
+                <div class="studio-overline">NEXUSENA / OPERATIONS INTELLIGENCE <span>01 — MAINTENANCE STRATEGY</span></div>
                 <div class="studio-research-title">CASE FILE · {{ summary.project }}</div>
                 <div class="maintenance-console-index"><span class="pulse-mark" aria-hidden="true"></span> VALIDATED BENCHMARK · NOT LIVE EQUIPMENT DATA</div>
                 <h1>Maintenance, <em>before failure.</em></h1>

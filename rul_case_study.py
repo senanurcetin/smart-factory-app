@@ -36,12 +36,12 @@ RUL_CASE_STUDY_TEMPLATE = (
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Factory RUL Prognostics | NASA C-MAPSS Study</title>
-    <link rel="icon" type="image/svg+xml" href="/static/nexus-official-x.svg">
+    <link rel="icon" type="image/svg+xml" href="/static/nexusena-official-x.svg">
     <meta name="description" content="NASA C-MAPSS remaining useful life regression study, with held-out engine evaluation, documented model limits and baseline comparisons.">
     <meta name="robots" content="index,follow,max-image-preview:large">
     <meta name="theme-color" content="#071829">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="NEXUS">
+    <meta property="og:site_name" content="NEXUSENA">
     <meta property="og:locale" content="en_US">
     <meta property="og:title" content="Smart Factory RUL Prognostics | NASA C-MAPSS Study">
     <meta property="og:description" content="NASA C-MAPSS remaining useful life regression study, with held-out engine evaluation, documented model limits and baseline comparisons.">
@@ -57,7 +57,7 @@ RUL_CASE_STUDY_TEMPLATE = (
     <meta name="twitter:description" content="NASA C-MAPSS remaining useful life regression study, with held-out engine evaluation, documented model limits and baseline comparisons.">
     <meta name="twitter:image" content="https://smart-factory-app.onrender.com/assets/seo/rul-social.jpg">
     <link rel="canonical" href="https://smart-factory-app.onrender.com/rul-case-study">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Smart Factory RUL Prognostics | NASA C-MAPSS Study","description":"NASA C-MAPSS remaining useful life regression study, with held-out engine evaluation, documented model limits and baseline comparisons.","url":"https://smart-factory-app.onrender.com/rul-case-study","isPartOf":{"@type":"WebSite","name":"NEXUS","url":"https://smart-factory-app.onrender.com/"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://smart-factory-app.onrender.com/assets/seo/rul-social.jpg"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Smart Factory RUL Prognostics | NASA C-MAPSS Study","description":"NASA C-MAPSS remaining useful life regression study, with held-out engine evaluation, documented model limits and baseline comparisons.","url":"https://smart-factory-app.onrender.com/rul-case-study","isPartOf":{"@type":"WebSite","name":"NEXUSENA","url":"https://smart-factory-app.onrender.com/"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://smart-factory-app.onrender.com/assets/seo/rul-social.jpg"}}</script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap&family=Space+Grotesk:wght@500;600;700" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>"""
@@ -249,13 +249,13 @@ RUL_CASE_STUDY_TEMPLATE = (
             .grid { grid-template-columns: 1fr; }
         }
     </style>
-    <link rel="stylesheet" href="/static/nexus-design.css">
-    <link rel="stylesheet" href="/static/nexus-analysis-workspace.css">
-    <link rel="stylesheet" href="/static/nexus-factory-studio.css">
+    <link rel="stylesheet" href="/static/nexusena-design.css">
+    <link rel="stylesheet" href="/static/nexusena-analysis-workspace.css">
+    <link rel="stylesheet" href="/static/nexusena-factory-studio.css">
 </head>
 <body>
     {{ sidebar_html|safe }}
-    <main class="page nexus-workspace nexus-prognostics-studio" id="main-content">
+    <main class="page nexusena-workspace nexusena-prognostics-studio" id="main-content">
         <nav class="workspace-nav" aria-label="RUL workspace chapters">
             <a href="#workspace-overview">Overview</a>
             <a href="#workspace-benchmark">Baseline</a>
@@ -265,7 +265,7 @@ RUL_CASE_STUDY_TEMPLATE = (
         </nav>
         <section class="prognostics-console" id="workspace-overview" aria-label="Remaining useful life research workspace">
             <div class="prognostics-console-intro">
-                <div class="studio-overline">NEXUS / ASSET PROGNOSTICS <span>02 — REMAINING LIFE</span></div>
+                <div class="studio-overline">NEXUSENA / ASSET PROGNOSTICS <span>02 — REMAINING LIFE</span></div>
                 <div class="studio-research-title">RESEARCH FILE · {{ summary.project }}</div>
                 <div class="prognostics-data-label">NASA C-MAPSS / RUN-TO-FAILURE BENCHMARK</div>
                 <h1>Read the signals.<br><em>Validate the horizon.</em></h1>

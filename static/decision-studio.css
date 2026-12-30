@@ -1,5 +1,5 @@
-/* NEXUS Decision Studio · a standalone design language.
-   Neither the legacy bento template nor nexus-analysis-workspace.css is loaded. */
+/* NEXUSENA Decision Studio · a standalone design language.
+   Neither the legacy bento template nor nexusena-analysis-workspace.css is loaded. */
 :root{font-family:Inter,"Segoe UI",system-ui,sans-serif;color:#192945;background:#eaeff5;font-synthesis:none}
 *{box-sizing:border-box}body{margin:0;min-width:320px}button,a{font:inherit}
 button{cursor:pointer}a{text-decoration:none;color:inherit}
@@ -81,7 +81,7 @@ button{cursor:pointer}a{text-decoration:none;color:inherit}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 
-/* NEXUS Identity 2.0 — consistent with official Midnight / Spectrum X.
+/* NEXUSENA Identity 2.0 — consistent with official Midnight / Spectrum X.
    UI copy and benchmark values are unchanged; this is a visual treatment. */
 :root {
   color-scheme: dark;
@@ -106,7 +106,7 @@ body {
 }
 :focus-visible { outline-color: var(--nx-cyan); }
 .rail { background: #061524; border-right-color: #244763; }
-.nexus-studio-x {
+.nexusena-studio-x {
   padding: 4px;
   background: #0d263d;
   border: 1px solid #345b82;
@@ -144,7 +144,7 @@ body {
   top: 5%;
   width: min(26%, 170px);
   aspect-ratio: 1;
-  background: url("/static/nexus-official-x.svg") center / contain no-repeat;
+  background: url("/static/nexusena-official-x.svg") center / contain no-repeat;
   opacity: .16;
   pointer-events: none;
 }
@@ -183,5 +183,5 @@ body {
 .error { background: #452933; color: #ffd7db; border-color: #94606a; }
 @media (forced-colors: active) {
   .hero-copy::after { display: none; }
-  .nexus-studio-x { border: 1px solid LinkText; }
+  .nexusena-studio-x { border: 1px solid LinkText; }
 }

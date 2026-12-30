@@ -26,7 +26,7 @@ SETTINGS_TEMPLATE = (
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="icon" type="image/svg+xml" href="/static/nexus-official-x.svg">
+    <link rel="icon" type="image/svg+xml" href="/static/nexusena-official-x.svg">
     <meta name="robots" content="noindex,follow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -133,18 +133,18 @@ SETTINGS_TEMPLATE = (
             .model-grid { grid-template-columns: 1fr; }
         }
     </style>
-    <link rel="stylesheet" href="/static/nexus-design.css">
-    <link rel="stylesheet" href="/static/nexus-analysis-workspace.css">
+    <link rel="stylesheet" href="/static/nexusena-design.css">
+    <link rel="stylesheet" href="/static/nexusena-analysis-workspace.css">
 </head>
 <body>
     {{ sidebar_html|safe }}
-    <main class="page nexus-workspace" id="main-content">
+    <main class="page nexusena-workspace" id="main-content">
         <nav class="workspace-nav" aria-label="Settings sections">
             <a href="#workspace-controls">Controls</a>
             <a href="#workspace-models">Model cards</a>
             <a href="#workspace-resources">Resources</a>
         </nav>
-        <div class="eyebrow">NEXUS / WORKSPACE CONTROLS</div>
+        <div class="eyebrow">NEXUSENA / WORKSPACE CONTROLS</div>
         <h1>Preferences &amp; Model Info</h1>
         <p class="lede">Controls for the live dashboard, plus the model card metadata for both trained pipelines — training date, library versions, and the exact dataset hash each model was fit on.</p>
 

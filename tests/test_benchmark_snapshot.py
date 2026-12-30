@@ -1,4 +1,4 @@
-"""No-network NEXUS historical benchmark snapshot QA."""
+"""No-network NEXUSENA historical benchmark snapshot QA."""
 
 from __future__ import annotations
 
