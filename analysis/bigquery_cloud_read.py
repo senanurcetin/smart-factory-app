@@ -16,7 +16,7 @@ from analysis.bigquery_plan import MAXIMUM_BYTES_BILLED, build_sql_plan
 
 SHA_PATTERN = re.compile(r"^[0-9a-f]{64}$")
 REPORT_VIEWS = ("ai4i_holdout_quality", "fd001_quality_summary")
-EXECUTION_ENV = "NEXUS_ALLOW_BQ_READONLY_EXECUTION"
+EXECUTION_ENV = "NEXUSENA_ALLOW_BQ_READONLY_EXECUTION"
 
 
 class CloudReadError(ValueError):

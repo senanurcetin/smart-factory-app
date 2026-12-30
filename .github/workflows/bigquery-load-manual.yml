@@ -91,7 +91,7 @@ jobs:
       - name: Dry run or load
         shell: bash
         env:
-          NEXUS_ALLOW_BQ_WRITE: ${{ inputs.mode == 'load' && 'YES' || '' }}
+          NEXUSENA_ALLOW_BQ_WRITE: ${{ inputs.mode == 'load' && 'YES' || '' }}
         run: |
           set -euo pipefail
           python -m analysis.bigquery_load --project "$GCP_PROJECT" --location "$BQ_LOCATION" \
