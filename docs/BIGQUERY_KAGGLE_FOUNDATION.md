@@ -315,7 +315,7 @@ been read from, copied to, or validated inside those platforms.
 For the next authorized stage:
 
 1. Confirm exact BigQuery project, dataset region and GCP billing state.
-   A read-only `nexusena-bq-readonly` identity cannot load or mutate tables.
+   A read-only `nexus-bq-readonly` identity cannot load or mutate tables.
    If ingestion is approved, use a separately scoped **writer** identity,
    preferably through Workload Identity Federation/OIDC; never a committed
    service account JSON private key.
